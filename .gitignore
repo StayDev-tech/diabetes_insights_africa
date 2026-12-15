@@ -1,0 +1,28 @@
+# Environnement virtuel Python
+.venv/
+venv/
+env/
+
+# Fichiers Python temporaires
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Fichiers de configuration sensibles
+.env
+.env.*
+
+# Données : ne jamais publier les données brutes ou traitées
+data/raw/*
+data/processed/*
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires 
+*.log
