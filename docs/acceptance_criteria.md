@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 8 of 8 — Acceptance Criteria |
-| Version | 1.1 (v1.0 validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved; v1.1 = answers from NCD-RisC, 22 Dec 2026) |
+| Version | 1.2 (v1.0 validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved; v1.1 = answers from NCD-RisC, v1.2 = light/dark preference in AC-SEC-01, 22 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -337,7 +337,7 @@ These conventions are needed to decide pass/fail exactly. They are not defined p
 
 | ID | Covers | Criterion | Method | Pass threshold | Rel. | Pri. |
 |---|---|---|---|---|---|---|
-| AC-SEC-01 | NFR-12 | No personal data | MAN + AUTO | No input field collects personal data; no cookie or storage set by DIA; `browser.gatherUsageStats = false` | 1.0+ | M |
+| AC-SEC-01 | NFR-12 | No personal data | MAN + AUTO | No input field collects personal data; no cookie or storage set by DIA, with one exception approved on 22 Dec 2026: the light/dark choice, a display preference that is not personal data, is stored in the visitor's own browser when they press the button; `browser.gatherUsageStats = false` | 1.0+ | M |
 | AC-SEC-02 | ES-1 | No traceback to users | AUTO + MAN | `client.showErrorDetails = "none"`; a forced error shows the friendly translated message | 1.0+ | M |
 | AC-SEC-03 | ES-4 | Viewer toolbar | MAN | `client.toolbarMode = "viewer"` | 1.0+ | S |
 | AC-SEC-04 | ES-6 | Safe HTML | REV | Injected HTML only from DIA's files; inserted values escaped (code review) | 1.0+ | M |
@@ -577,4 +577,4 @@ PROJECT_REQUIREMENTS.md v1.0 (§7, §8, §12); DATA_DICTIONARY.md v1.1 (§1.3, �
 
 ---
 
-*End of ACCEPTANCE_CRITERIA.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 answers from NCD-RisC, 22 Dec 2026.*
+*End of ACCEPTANCE_CRITERIA.md v1.2 — v1.0 validated 21 Dec 2026; v1.1 answers from NCD-RisC and v1.2 light/dark preference, 22 Dec 2026.*

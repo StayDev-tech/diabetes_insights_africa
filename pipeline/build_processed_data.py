@@ -19,10 +19,9 @@ import pandas as pd
 from dia import __version__, schema, settings
 from pipeline import checks
 
-ROOT = Path(__file__).resolve().parent.parent
-RAW_DIR = ROOT / "data" / "raw"
-PROCESSED_DIR = ROOT / "data" / "processed"
-REFERENCE_FILE = ROOT / "data" / "reference" / "countries_africa.csv"
+RAW_DIR = settings.ROOT / "data" / "raw"  # only the pipeline knows this folder, never the app
+PROCESSED_DIR = settings.PROCESSED_DIR
+REFERENCE_FILE = settings.REFERENCE_FILE
 
 DOWNLOAD_DATE = "2026-12-18"
 STD_FILE = "NCD_RisC_Lancet_2024_Diabetes_age_standardised_countries.csv"

@@ -14,6 +14,7 @@ __pycache__/
 # Fichiers de configuration sensibles
 .env
 .env.*
+.streamlit/secrets.toml
 
 # Données : ne jamais publier les données brutes ou traitées
 data/raw/*

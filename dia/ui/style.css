@@ -1,0 +1,57 @@
+/* DIA's CSS layer. "start" and "end" are used instead of left and right, so that Arabic works too.
+   Streamlit's data-testid names can change: re-check this file at every Streamlit upgrade. */
+
+[data-testid="stMainBlockContainer"] { max-width: 1240px; padding: 6rem 1.5rem 2rem; }
+
+/* Header. The logo's navy letters disappear on a dark page, so it always sits on a white plate. */
+[data-testid="stHeader"] { background: var(--dia-surface); border-bottom: 1px solid var(--dia-border); }
+[data-testid="stHeader"], [data-testid="stHeader"] > div, [data-testid="stToolbar"] { height: 76px; min-height: 76px; }
+[data-testid="stHeaderLogo"], [data-testid="stSidebarLogo"], [data-testid="stLogo"] {
+  height: 64px !important; max-height: 64px; width: 92px; max-width: none; margin: 0;
+  object-fit: cover; object-position: 50% 42%; background: #FFFFFF; border-radius: 10px;
+}
+
+/* Keyboard focus is always visible. */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--dia-focus) !important; outline-offset: 2px; }
+
+.dia-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 32px 36px;
+  background: var(--dia-hero); color: var(--dia-on-hero);
+  border-radius: 16px; border-bottom: 4px solid var(--dia-amber);
+}
+.dia-hero img {
+  width: 236px; height: 150px; flex: none; border-radius: 14px; background: #FFFFFF;
+  object-fit: cover; object-position: 50% 44%;
+}
+.dia-hero h1 { color: inherit; font-size: 36px; line-height: 44px; font-weight: 700; margin: 0 0 8px; padding: 0; }
+.dia-hero p { color: var(--dia-on-hero-secondary); font-size: 17px; line-height: 26px; margin: 0 0 16px; max-width: 75ch; }
+.dia-chip {
+  display: inline-block; border: 1px solid var(--dia-hero-line); border-radius: 999px;
+  padding: 4px 12px; margin-block-end: 6px; margin-inline-end: 8px; font-size: 14px;
+}
+
+.dia-context { color: var(--dia-text-secondary); font-size: 14px; line-height: 20px; font-weight: 600; }
+.dia-note {
+  background: var(--dia-note); color: var(--dia-text); font-size: 16px; line-height: 24px;
+  border-inline-start: 4px solid var(--dia-amber); border-radius: 8px; padding: 14px 18px;
+}
+.dia-note p { margin: 0 0 8px; }
+.dia-note p:last-child { margin: 0; }
+.dia-foot { color: var(--dia-text-secondary); border-top: 1px solid var(--dia-border); padding-top: 14px; }
+.dia-foot p { margin: 0 0 6px; font-size: 14px; line-height: 20px; }
+
+[class*="st-key-card_"] {
+  background: var(--dia-surface); border: 1px solid var(--dia-border); border-radius: 12px; padding: 24px; height: 100%;
+}
+/* The three cards of a row share the height of the tallest one. */
+[data-testid="stColumn"]:has([class*="st-key-card_"]) > div, [data-testid="stColumn"]:has([class*="st-key-card_"]) > div > * { height: 100%; }
+[class*="st-key-card_"] h2 { font-size: 20px; line-height: 28px; padding-top: 0; }
+[class*="st-key-card_"] [data-testid="stPageLink"] * { white-space: normal; overflow: visible; }
+
+.st-key-top_controls { gap: 8px; }
+
+@media (max-width: 800px) {
+  .dia-hero { flex-direction: column-reverse; align-items: flex-start; padding: 24px; }
+  .dia-hero img { width: 170px; height: 108px; }
+  .dia-hero h1 { font-size: 28px; line-height: 36px; }
+}

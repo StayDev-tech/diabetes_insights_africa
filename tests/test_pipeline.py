@@ -2,7 +2,6 @@
 import csv
 import json
 import shutil
-from pathlib import Path
 
 import pytest
 
@@ -31,7 +30,7 @@ def test_ncd_risc_attribution_is_exact_everywhere(built):
     assert settings.NCD_RISC_ATTRIBUTION == required
     assert (built[1]["attribution"], built[1]["terms_of_use"]) == (required, "Academic, non-commercial use only.")
     for name in ("README.md", "data/README.md"):
-        text = (Path(pipeline.ROOT) / name).read_text(encoding="utf-8")
+        text = (settings.ROOT / name).read_text(encoding="utf-8")
         assert required in text and "non-commercial use only" in text, name
 
 

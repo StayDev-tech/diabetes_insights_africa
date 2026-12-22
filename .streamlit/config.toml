@@ -1,0 +1,47 @@
+# DIA settings. Colours are the tokens of docs/ux_ui_guidelines.md (3.4 light, 3.7 dark);
+# tests/test_app.py checks that they match dia/ui/tokens.py.
+
+[server]
+enableStaticServing = true   # lets the app serve its own fonts from static/
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false     # no usage statistics are sent to Streamlit
+
+[client]
+toolbarMode = "viewer"
+showErrorDetails = "none"    # visitors never see Python errors; they stay in the terminal
+
+[theme]
+font = "Inter, 'Noto Sans Arabic', sans-serif"
+headingFont = "Inter, 'Noto Sans Arabic', sans-serif"
+headingFontSizes = ["32px", "24px", "20px"]
+baseRadius = "8px"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter-Variable.ttf"
+weight = "100 900"
+
+[[theme.fontFaces]]
+family = "Noto Sans Arabic"
+url = "app/static/fonts/NotoSansArabic-Variable.ttf"
+weight = "100 900"
+unicodeRange = "U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF"
+
+[theme.light]
+backgroundColor = "#F4F7F5"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#142D3A"
+primaryColor = "#127A72"
+linkColor = "#127A72"
+borderColor = "#E2E8F0"
+
+[theme.dark]
+backgroundColor = "#0C1C25"
+secondaryBackgroundColor = "#142D3A"
+textColor = "#F4F7F5"
+primaryColor = "#5CC7BC"
+linkColor = "#5CC7BC"
+borderColor = "#2C4A57"
