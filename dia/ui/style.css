@@ -50,6 +50,42 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--dia-focus) !imp
 
 .st-key-top_controls { gap: 8px; }
 
+/* Figure cards, chart panels and filters. */
+.dia-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 16px; }
+.dia-card, [class*="st-key-panel_"], [class*="st-key-filters_"] { background: var(--dia-surface); border: 1px solid var(--dia-border); border-radius: 12px; }
+.dia-card { padding: 18px 20px; }
+.dia-card p { margin: 0; font-size: 14px; line-height: 20px; color: var(--dia-text-secondary); }
+.dia-card .dia-card-label { color: var(--dia-text); font-weight: 600; }
+.dia-card .dia-card-value { color: var(--dia-text); font-size: 36px; line-height: 48px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dia-women { color: var(--dia-women); }
+.dia-men { color: var(--dia-men); }
+[class*="st-key-panel_"] { padding: 20px 22px; gap: 10px; }
+[class*="st-key-panel_"] > * { flex-shrink: 0; }
+[class*="st-key-filters_"] { padding: 14px 20px 16px; }
+.dia-heading h3 { font-size: 18px; line-height: 26px; font-weight: 600; margin: 0; padding: 0; color: var(--dia-text); }
+.dia-heading p { font-size: 14px; line-height: 20px; margin: 2px 0 0; color: var(--dia-text-secondary); }
+.dia-summary p { font-size: 15px; line-height: 23px; margin: 0; color: var(--dia-text); }
+.dia-source p { font-size: 13px; line-height: 19px; margin: 0 0 4px; color: var(--dia-text-secondary); }
+.dia-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; line-height: 20px; color: var(--dia-text); }
+.dia-legend b { flex-basis: 100%; font-weight: 600; }
+.dia-legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-inline-end: 6px; }
+
+.dia-legend .dia-median { height: 3px; margin-block-end: 4px; background: var(--dia-text); }
+
+/* Tablet: the map, then the list; two filters per row. */
+@media (max-width: 1023px) {
+  .st-key-map_row [data-testid="stHorizontalBlock"]:has(.st-key-panel_map) { flex-direction: column; }
+  .st-key-map_row [data-testid="stHorizontalBlock"]:has(.st-key-panel_map) > [data-testid="stColumn"] { width: 100%; flex: none; }
+  [class*="st-key-filters_"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+  [class*="st-key-filters_"] [data-testid="stColumn"] { min-width: 290px; }
+}
+/* Phone: the list comes first, it is easier to use there. The map is as wide as the screen, so its
+   empty space above and below is taken away. */
+@media (max-width: 640px) {
+  .st-key-map_row [data-testid="stHorizontalBlock"]:has(.st-key-panel_map) { flex-direction: column-reverse; }
+  .st-key-panel_map .st-key-map { margin-block: -115px; }
+  [class*="st-key-filters_"] [data-testid="stColumn"] { min-width: 100%; }
+}
 @media (max-width: 800px) {
   .dia-hero { flex-direction: column-reverse; align-items: flex-start; padding: 24px; }
   .dia-hero img { width: 170px; height: 108px; }

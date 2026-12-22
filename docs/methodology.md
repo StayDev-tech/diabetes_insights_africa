@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 3 of 8 — Methodology |
-| Version | 1.2 (v1.0 validated 18 Dec 2026; v1.1 = numerical conventions referenced from ACCEPTANCE_CRITERIA.md, 21 Dec 2026; v1.2 = posterior means and required attribution, 22 Dec 2026) |
+| Version | 1.3 (v1.0 validated 18 Dec 2026; v1.1 = numerical conventions referenced from ACCEPTANCE_CRITERIA.md, 21 Dec 2026; v1.2 = posterior means and required attribution, v1.3 = map class thresholds recorded, 22 Dec 2026) |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 18 Dec 2026** |
@@ -500,6 +500,8 @@ Any change to a rule of this document after validation must be recorded with its
 | 2026-12-18 | 0.1 | First draft |
 | 2026-12-18 | 0.2 | Owner's plain-language text (§2.2); §7.5 reworded to factual interval description; recommendations R-1 to R-9 approved |
 | 2026-12-21 | 1.1 | §7.1b and §7.5 rule 0 added: rounding and comparison conventions (ACCEPTANCE_CRITERIA.md NC-1…NC-7, AC-D2). No other rule changed |
+| 2026-12-22 | 1.2 | Central values are posterior means; required attribution and non-commercial use (answers from NCD-RisC) |
+| 2026-12-22 | 1.3 | Map class thresholds: 0–30% by 5 points for prevalence, 0–60% by 10 points for treatment, with their rationale in UX_UI_GUIDELINES.md §14.2. No rule changed |
 
 ---
 
@@ -534,4 +536,4 @@ Any change to a rule of this document after validation must be recorded with its
 
 ---
 
-*End of METHODOLOGY.md v1.2 — v1.0 validated 18 Dec 2026; v1.1 minor update from ACCEPTANCE_CRITERIA.md; v1.2 posterior means and required attribution, 22 Dec 2026.*
+*End of METHODOLOGY.md v1.3 — v1.0 validated 18 Dec 2026; v1.1 minor update from ACCEPTANCE_CRITERIA.md; v1.2 posterior means and required attribution, v1.3 map class thresholds, 22 Dec 2026.*

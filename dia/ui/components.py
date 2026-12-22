@@ -1,0 +1,135 @@
+"""The pieces shared by the pages: filters, country selector, figure cards, chart panels, tables."""
+import html
+
+import streamlit as st
+
+from dia import schema
+from dia.i18n import t
+from dia.i18n.countries import alphabetical
+from dia.i18n.format import EN_DASH, percent, with_interval
+from dia.i18n.lookup import direction, language
+from dia.ui import layout, state
+
+MARKS = {"women": "\u25cf", "men": "\u25c6"}  # the same shapes as in the charts
+CHART_CONFIG = {"displayModeBar": False}
+FILTER_WIDTHS = {"indicator": 1.3, "estimate_type": 1.25, "sex": 0.95, "year": 1.1}
+
+
+def filters(*names):
+    """Always in the same order. The values are the shared selections, kept from page to page."""
+    with st.container(key=f"filters_{names[0]}"):
+        for column, name in zip(st.columns([FILTER_WIDTHS[n] for n in names], gap="medium"), names, strict=True):
+            with column:
+                if name == "year":
+                    st.slider(t("filter.year"), schema.YEARS[0], schema.YEARS[-1], key="year", persist_state="session")
+                else:
+                    options, text = {"indicator": (state.INDICATORS, "indicator.{}.filter"),
+                                     "estimate_type": (schema.ESTIMATE_TYPES, "estimate_type.{}.name"),
+                                     "sex": (schema.SEXES, "common.sex.{}")}[name]
+                    st.segmented_control(t(f"filter.{name}"), options, format_func=lambda code, text=text: t(text.format(code)), required=True,
+                                         key=name, persist_state="session", help=t("estimate_type.help") if name == "estimate_type" else None)
+        if any(st.session_state[name] != state.DEFAULTS[name] for name in names):
+            st.button(t("filter.reset"), key=f"reset_{names[0]}", type="tertiary", icon=":material/restart_alt:", on_click=state.reset, args=(names,))
+
+
+def country_options(names):
+    """Codes in alphabetical order, and labels with the ISO3 code so that both can be searched."""
+    return {"options": sorted(names, key=lambda code: alphabetical(names[code])), "format_func": lambda code: f"{names[code]} ({code})"}
+
+
+def country_search(names, name):
+    """Choosing a country opens its profile. `name` tells the two search boxes apart."""
+    key = f"country_{name}_{language()}"  # one per language: labels are part of the widget
+    st.session_state[key] = st.session_state.country if name == "profile" else None
+
+    def chosen():
+        if st.session_state[key]:
+            state.open_country(st.session_state[key])
+
+    st.selectbox(t("filter.country"), **country_options(names), key=key, placeholder=t("filter.country.placeholder"), on_change=chosen)
+
+
+def cards(*items):
+    """Figure cards. Each item: label, precision, value, detail, and the sex when there is one."""
+    body = ""
+    for label, precision, value, detail, sex in items:
+        mark = f'<span class="dia-{sex}" aria-hidden="true">{MARKS[sex]}</span> ' if sex else ""
+        body += (f'<div class="dia-card"><p class="dia-card-label">{mark}{html.escape(label)}</p><p>{html.escape(precision)}</p>'
+                 f'<p class="dia-card-value">{html.escape(value)}</p><p>{html.escape(detail)}</p></div>')
+    st.html(f'<div class="dia-cards" lang="{language()}" dir="{direction()}">{body}</div>')
+
+
+def heading(title, subtitle):
+    st.html(f'<div class="dia-heading" lang="{language()}" dir="{direction()}"><h3>{html.escape(title)}</h3><p>{html.escape(subtitle)}</p></div>')
+
+
+def subtitle(sex=None, year=None, indicator=None):
+    """The full context of a chart: sex, year or period, estimate type, age range."""
+    chosen = st.session_state
+    return " \u00b7 ".join((t(f"common.sex.{sex}") if sex else t("common.sex.each"), str(year or chosen.year),
+                            t(f"estimate_type.{chosen.estimate_type}.name"), t(f"indicator.{indicator or chosen.indicator}.ages")))
+
+
+def chart_title():
+    return t(f"indicator.{st.session_state.indicator}.title")
+
+
+def chart(figure, key, title, context, guide=None, summary=None, table=None, on_select="ignore", legend=None):
+    """`legend` is "sexes" or "median". A chart with its title, one-sentence summary, source, reading guide and data table."""
+    with st.container(key=f"panel_{key}"):
+        heading(title, context)
+        if summary:
+            layout.block("dia-summary", summary)
+        if legend:
+            _legend(legend)
+        st.plotly_chart(figure, theme=None, key=key, config=CHART_CONFIG, alt=summary or f"{title}. {context}", on_select=on_select, selection_mode="points")
+        layout.block("dia-source", t("chart.source_short"))
+        explanations(guide, table)
+
+
+def explanations(guide=None, table=None):
+    if guide:
+        with st.expander(t("chart.guide")):
+            st.write(t(guide))
+    if table is not None:
+        with st.expander(t("chart.table")):
+            estimates_table(table)
+
+
+def sex_names(rows):
+    return rows["sex"].map(lambda sex: t(f"common.sex.{sex}"))
+
+
+def clicked_country(key, countries):
+    """Callback of a chart: open the profile of the clicked country."""
+    points = st.session_state[key].selection.points
+    if points:
+        code = points[0].get("location") or points[0].get("customdata")
+        code = code[0] if isinstance(code, list) and code else code
+        if code in countries:
+            state.open_country(code)
+
+
+def estimates_table(rows, key=None, on_select="ignore", height="auto", last=None):
+    """`rows`: text columns with translated names, and value, lower, upper. Sorting uses the exact values."""
+    shown = rows.drop(columns=["value", "lower", "upper"])
+    shown[t("table.estimate")] = rows["value"]
+    shown[t("table.interval")] = [with_interval(*bounds).split("(")[1][:-1] for bounds in zip(rows["value"], rows["lower"], rows["upper"], strict=True)]
+    if last:  # a less important column goes to the end
+        shown[last] = shown.pop(last)
+    st.dataframe(shown.style.format({t("table.estimate"): percent}), hide_index=True, key=key, on_select=on_select, selection_mode="single-row", height=height,
+                 column_config={t("table.country"): st.column_config.Column(width=148), t("table.estimate"): st.column_config.Column(width=80),
+                                t("table.interval"): st.column_config.Column(width=92)})
+
+
+def _legend(kind):
+    body = f'<span><i class="dia-median"></i>{html.escape(t("chart.median"))}</span>' if kind == "median" else "".join(f'<span><span class="dia-{sex}" aria-hidden="true">{MARKS[sex]}</span> {html.escape(t(f"common.sex.{sex}"))}</span>' for sex in schema.SEXES)
+    st.html(f'<div class="dia-legend" lang="{language()}" dir="{direction()}">{body}</div>')
+
+
+def class_legend(indicator, colours, step, no_data):
+    """Six classes with their bounds, then the neutral grey."""
+    unit = percent(0)[len(percent(0).rstrip("%\u202f")):]
+    items = [(colour, f"{i * step}{EN_DASH}{(i + 1) * step}{unit}") for i, colour in enumerate(colours)] + [(no_data, t("map.no_estimate"))]
+    body = "".join(f'<span><i style="background:{colour}"></i>{html.escape(text)}</span>' for colour, text in items)
+    st.html(f'<div class="dia-legend" lang="{language()}" dir="{direction()}"><b>{html.escape(t(f"indicator.{indicator}.unit"))}</b>{body}</div>')

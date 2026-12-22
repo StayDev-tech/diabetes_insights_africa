@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 5 of 8 — Page Specifications |
-| Version | 1.2 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, 22 Dec 2026) |
+| Version | 1.3 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, 22 Dec 2026) |
 | Date | 2026-12-20 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -223,7 +223,7 @@ Sub-views use a segmented control rather than tabs [APPROVED P-6; confirmed by T
 | Purpose | Everything essential about one country, on one screen |
 | Entry | Search box (always visible at the top of B2), map click, list click, link from another section |
 | Content (in order) | (1) Header: country name, M49 sub-region, data-availability note if applicable (callout). (2) **Four KPI cards**: prevalence women, prevalence men (age-standardised, 18+, 2022, with intervals); treated women, treated men (age-standardised, 30+, 2022, with intervals). (3) Trend chart 1990–2022, women and men, with interval bands (summary). (4) Change 1990 → 2022 in percentage points for women and men, worded per METH §7.5. (5) Expander "Crude vs age-standardised": both values for 2022 with explanation (METH §12.1). (6) Sub-region context: dot strip of the sub-region with this country highlighted and the median line. (7) Links: "Compare with other countries" (adds to comparison list), "See detailed trends and age groups" (→ C) |
-| Filters | Year (default 2022) for KPI cards; estimate type toggle (default age-standardised). Sex is **not** a filter here: women and men are always both shown, side by side |
+| Filters | Year (default 2022) for KPI cards; estimate type toggle (default age-standardised); indicator selector (prevalence or treated) for the trend, the change sentences and the sub-region context, placed just above them (v1.3, approved 22 Dec 2026). Sex is **not** a filter here: women and men are always both shown, side by side |
 | Limits | 4 KPI cards, 1 primary chart + 2 secondary (UX §2.1) |
 | Empty state | No country selected: "Select a country to see its profile" + search box + 3 suggestion chips |
 | Error state | Data for the country not found (should not happen): error card; other countries remain selectable |
@@ -427,4 +427,4 @@ A CSV file plus a metadata file (or a header block) with: source and full citati
 
 ---
 
-*End of PAGE_SPECIFICATIONS.md v1.2 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer, 22 Dec 2026.*
+*End of PAGE_SPECIFICATIONS.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector, 22 Dec 2026.*

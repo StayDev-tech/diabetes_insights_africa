@@ -9,12 +9,16 @@ import streamlit as st
 from dia import schema, settings
 
 INDICATORS = ("prevalence", "treated")
+VIEWS = ("map", "profile", "compare", "subregions")  # inside Explore Africa
+MAX_COMPARED = 5
 DEFAULTS = {
     "indicator": "prevalence",
     "estimate_type": "age_standardised",
     "sex": "women",
     "year": 2022,
     "country": None,
+    "compare": (),  # in the order chosen by the visitor
+    "view": "map",
 }
 
 
@@ -22,7 +26,9 @@ def _valid(name, text, countries):
     """The value read from the address if it is allowed, else the default. Never trust an address."""
     if name == "year":
         return int(text) if text.isascii() and text.isdigit() and int(text) in schema.YEARS else DEFAULTS[name]
-    allowed = {"indicator": INDICATORS, "estimate_type": schema.ESTIMATE_TYPES, "sex": schema.SEXES, "country": countries}
+    if name == "compare":
+        return tuple(dict.fromkeys(code for code in text.split(",") if code in countries))[:MAX_COMPARED]
+    allowed = {"view": VIEWS, "indicator": INDICATORS, "estimate_type": schema.ESTIMATE_TYPES, "sex": schema.SEXES, "country": countries}
     return text if text in allowed[name] else DEFAULTS[name]
 
 
@@ -46,9 +52,32 @@ def start_selections(countries):
             st.session_state[name] = default if text is None else _valid(name, text, countries)
 
 
+def _text(value):
+    return ",".join(value) if isinstance(value, tuple) else str(value)
+
+
+def open_country(iso3):
+    """Used by the map, the lists and the charts: choosing a country opens its profile."""
+    st.session_state.country = iso3
+    st.session_state.view = "profile"
+
+
+def compare_country(iso3):
+    """Add a country to the comparison (5 at most) and open it."""
+    chosen = st.session_state.compare
+    if iso3 not in chosen and len(chosen) < MAX_COMPARED:
+        st.session_state.compare = (*chosen, iso3)
+    st.session_state.view = "compare"
+
+
+def reset(names):
+    for name in names:
+        st.session_state[name] = DEFAULTS[name]
+
+
 def write_address():
     """Only selections that differ from the default, to keep the address short."""
-    chosen = {n: str(st.session_state[n]) for n, d in DEFAULTS.items() if n in st.session_state and st.session_state[n] != d}
+    chosen = {n: _text(st.session_state[n]) for n, d in DEFAULTS.items() if n in st.session_state and st.session_state[n] != d}
     wanted = {"lang": st.session_state.lang} | chosen
     if st.query_params.to_dict() != wanted:
         st.query_params.from_dict(wanted)

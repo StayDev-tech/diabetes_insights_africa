@@ -25,7 +25,8 @@ def open_app(page="overview", **address):
 
 
 def page_text(app):
-    return " ".join(str(getattr(e, "value", None) or getattr(e.proto, "body", "")) for e in app.main)
+    """Texts of the page; tables and charts are tested on their own."""
+    return " ".join(e.value if isinstance(getattr(e, "value", None), str) else getattr(e.proto, "body", "") for e in app.main)
 
 
 @pytest.mark.parametrize("lang", settings.RELEASED_LANGUAGES)
@@ -40,7 +41,7 @@ def test_every_page_opens_in_every_language(page, lang):
     assert expected["msg.error.unexpected"] not in text and expected["msg.error.data_not_ready"] not in text
 
 
-@pytest.mark.parametrize("page", ["downloads", "about"])
+@pytest.mark.parametrize("page", PAGES)
 @pytest.mark.parametrize("lang", settings.RELEASED_LANGUAGES)
 def test_ncd_risc_statement_is_shown_word_for_word(page, lang):
     text = page_text(open_app(page, lang=lang))

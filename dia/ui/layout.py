@@ -83,12 +83,13 @@ def attribution():
     block("dia-note", settings.NCD_RISC_ATTRIBUTION, t("about.terms"))
 
 
-def context_bar(reference):
+def context_bar(reference, both_sexes=False, country=True, indicator=True):
     """One line that always says what the figures below refer to."""
     state = st.session_state
-    parts = [t(f"common.sex.{state.sex}"), str(state.year), t(f"estimate_type.{state.estimate_type}.name"),
-             t(f"indicator.{state.indicator}.short")]
-    if state.country:
+    parts = [t("common.sex.each") if both_sexes else t(f"common.sex.{state.sex}"), str(state.year), t(f"estimate_type.{state.estimate_type}.name")]
+    if indicator:
+        parts.append(t(f"indicator.{state.indicator}.short"))
+    if state.country and country:
         parts.insert(0, reference.set_index("iso3").at[state.country, f"name_short_{language()}"])
     block("dia-context", " \u00b7 ".join(parts))
 
@@ -97,7 +98,8 @@ def footer(manifest):
     release = [t("common.footer.version", version=__version__)]
     if manifest:
         release.append(t("common.footer.download_date", date=full_date(manifest["raw_files"][0]["download_date"])))
-    block("dia-foot", t("common.disclaimer"), t("chart.source_line"), " \u00b7 ".join(release))
+    block("dia-foot", t("common.disclaimer"), t("chart.source_line"),
+          f"{settings.NCD_RISC_ATTRIBUTION} {t('about.terms')}", " \u00b7 ".join(release))
     with st.container(horizontal=True, key="footer_links"):
         st.page_link("app_pages/about_data.py", label=t("nav.about"))
         st.page_link("app_pages/download_center.py", label=t("nav.downloads"))

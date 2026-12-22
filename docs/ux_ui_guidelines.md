@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 4 of 8 — UX/UI Guidelines |
-| Version | 1.2 (v1.0 validated 18 Dec 2026; v1.1 = no-data hatching removed after TECHNICAL_ARCHITECTURE.md TA-3, 21 Dec 2026; v1.2 = dark theme added, 22 Dec 2026) |
+| Version | 1.3 (v1.0 validated 18 Dec 2026; v1.1 = no-data hatching removed after TECHNICAL_ARCHITECTURE.md TA-3, 21 Dec 2026; v1.2 = dark theme added, v1.3 = map class thresholds and dark country palette, 22 Dec 2026) |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 18 Dec 2026** |
@@ -486,6 +486,8 @@ The owner asked for a palette wide enough for several countries. Most country co
 
 Validation (computed): all five ≥ 3:1 on white; worst adjacent colour-blind difference ΔE 15.3 (target ≥ 8); worst adjacent normal-vision difference ΔE 20.5 (floor 15). Rules:
 
+**Dark theme (v1.3) [APPROVED 22 Dec 2026]:** same five slots, in the same order: `#5B9BE0`, `#D9693F`, `#9479D6`, `#B98A1E`, `#D0659B`. Validated on the dark surface `#142D3A`: all five ≥ 3:1; worst adjacent colour-blind difference ΔE 14.2; worst adjacent normal-vision difference ΔE 19.9.
+
 - Validated for line and bar charts. Five colours cannot all be told apart in a scatter plot or a map; country colours are therefore never used there.
 - Direct labels with the country name are mandatory on overlaid lines.
 - A country keeps its colour when another country is added or removed.
@@ -542,6 +544,15 @@ Validated: lightness strictly increasing, single hue, lowest class at 2.46:1 aga
 4. Use the **same thresholds for all years and both sexes** of one indicator and estimate type, so that maps of different years can be compared.
 5. Record the final thresholds and their rationale in METHODOLOGY.md's change log and in the map legend ("Prevalence (%), age-standardised, adults 18+").
 6. Quantiles recalculated per view are never used.
+
+**Final thresholds (v1.3) [APPROVED 22 Dec 2026].** Same classes for all years, both sexes and both estimate types. Each class includes its lower bound.
+
+| Indicator | Range of the 54 countries, 1990–2022, both sexes and both estimate types | Six classes |
+|---|---|---|
+| Prevalence (18+) | 2.4% to 29.6% | 0–5, 5–10, 10–15, 15–20, 20–25, 25–30% |
+| Treated (30+) | 4.3% to 58.3% | 0–10, 10–20, 20–30, 30–40, 40–50, 50–60% |
+
+Check of step 3: no class is empty over the whole period. In 2022, two classes hold 42 of 54 countries for women and 40 of 54 for men (age-standardised prevalence). The steps are kept because they are the smallest round, equal steps that cover the range in six classes; the companion list gives the exact values.
 
 ### 14.3 Interaction
 
@@ -674,4 +685,4 @@ Streamlit has no documented native RTL mode; RTL requires custom styling or a co
 
 ---
 
-*End of UX_UI_GUIDELINES.md v1.2 — v1.0 validated 18 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 dark theme, 22 Dec 2026.*
+*End of UX_UI_GUIDELINES.md v1.3 — v1.0 validated 18 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 dark theme and v1.3 map classes, 22 Dec 2026.*
