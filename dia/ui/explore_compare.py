@@ -14,7 +14,7 @@ from dia.ui import layout, state
 PERIOD = (schema.YEARS[0], schema.YEARS[-1])
 
 
-def _choose(names):
+def choose(names):
     key = f"compare_{language()}"
     st.session_state[key] = list(st.session_state.compare)
 
@@ -38,7 +38,7 @@ def colour_slots(countries):
 
 def show(data, names):
     chosen = st.session_state
-    countries = _choose(names)
+    countries = choose(names)
     slots = colour_slots(countries)
     if len(countries) == state.MAX_COMPARED:
         layout.block("dia-source", t("compare.limit"))
@@ -46,8 +46,10 @@ def show(data, names):
         layout.note(t("compare.empty"))
         return
     ui.filters("indicator", "estimate_type", "sex", "year")
+    ui.crude_note()
     _one_year(data.country, countries, names)
-    _over_time(data.country, countries, names, slots, chosen)
+    st.header(t("compare.trends"), anchor=False)
+    over_time(data.country, countries, names, slots, PERIOD, chosen.year)
 
 
 def _one_year(table, countries, names):
@@ -75,22 +77,23 @@ def _series_table(series, names):
     return shown
 
 
-def _over_time(table, countries, names, slots, chosen):
-    st.header(t("compare.trends"), anchor=False)
+def over_time(table, countries, names, slots, span, marked_year=None):
+    """One small chart per country, or all of them in one. Also used by Trends & Demographics."""
+    chosen = st.session_state
     layouts = ("separate", "overlaid")
     how = st.segmented_control(t("compare.layout"), layouts, format_func=lambda code: t(f"compare.layout.{code}"), default="separate", required=True,
                                key="compare_layout", persist_state="session")
-    series = {code: {sex: methods.over_time(table, chosen.indicator, sex, chosen.estimate_type, code) for sex in schema.SEXES} for code in countries}
+    series = {code: {sex: methods.over_time(table, chosen.indicator, sex, chosen.estimate_type, code, span) for sex in schema.SEXES} for code in countries}
     mode = layout.theme_mode()
     if how == "overlaid":
         ui.chart(charts.trend_overlay({code: series[code][chosen.sex] for code in countries}, names, slots, chosen.estimate_type, mode), "compare_overlay",
-                 ui.chart_title(), ui.subtitle(chosen.sex, period(*PERIOD)), "guide.trend",
+                 ui.chart_title(), ui.subtitle(chosen.sex, period(*span)), "guide.trend",
                  table=_series_table([series[code][chosen.sex] for code in countries], names))
         return
     limits = style.value_range(*(rows for by_sex in series.values() for rows in by_sex.values()))
     for start in range(0, len(countries), 3):
         for column, code in zip(st.columns(3, gap="medium"), countries[start:start + 3], strict=False):
             with column:
-                ui.chart(charts.trend(series[code], chosen.estimate_type, mode, limits, chosen.year, height=260), f"compare_{code}",
-                         names[code], f"{ui.chart_title()} \u00b7 {ui.subtitle(year=period(*PERIOD))}")
+                ui.chart(charts.trend(series[code], chosen.estimate_type, mode, limits, marked_year, height=260), f"compare_{code}",
+                         names[code], f"{ui.chart_title()} \u00b7 {ui.subtitle(year=period(*span))}")
     ui.explanations("guide.trend", _series_table([rows for code in countries for rows in series[code].values()], names))

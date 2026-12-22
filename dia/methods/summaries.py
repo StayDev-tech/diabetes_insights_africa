@@ -30,3 +30,10 @@ def higher(table, indicator, sex, estimate_type, start, end):
     before, after = (by_country(table, indicator, sex, year, estimate_type).set_index("iso3") for year in (start, end))
     risen = sorted(iso3 for iso3 in after.index if after.at[iso3, "value"] > before.at[iso3, "value"])
     return risen, [iso3 for iso3 in risen if not overlap(before.loc[iso3], after.loc[iso3])]
+
+
+def median_by_year(rows):
+    """Median of the country estimates of each year. One sex only, and the same countries every year."""
+    if rows["sex"].nunique() != 1 or rows.duplicated(["iso3", "year"]).any() or rows.groupby("year")["iso3"].nunique().nunique() != 1:
+        raise MethodError("a yearly median needs one sex and the same countries every year")
+    return rows.groupby("year")["value"].median()

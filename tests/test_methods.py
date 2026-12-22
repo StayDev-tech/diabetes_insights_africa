@@ -1,6 +1,9 @@
 """Methods, on small examples checked by hand and on the raw NCD-RisC file (AC-SCI-01, 09, 10, 11, 12)."""
 import csv
+import io
 import statistics
+import zipfile
+from decimal import Decimal
 
 import pandas as pd
 import pytest
@@ -93,3 +96,51 @@ def test_countries_with_a_higher_estimate_match_the_raw_file(data, raw, sex):
     risen = sorted(i for i in regions if values[i, sex, 2022][0] > values[i, sex, 1990][0])
     apart = [i for i in risen if values[i, sex, 2022][1] > values[i, sex, 1990][2]]
     assert methods.higher(data.country, "prevalence", sex, "age_standardised", 1990, 2022) == (risen, apart)
+
+
+def test_difference_is_exact_and_signed():
+    assert methods.difference(0.1, 0.3) == 0.2  # plain Python gives 0.19999999999999998
+    assert methods.difference(0.3, 0.1) == -0.2
+
+
+def test_pair_by_hand():
+    first, second = (pd.DataFrame({"iso3": codes, "m49_subregion_key": "x", "sex": "women", "year": year, "value": v, "lower": low, "upper": high}) for codes, year, v, low, high in
+                     ((["AAA", "BBB"], 1990, [0.10, 0.20], [0.05, 0.15], [0.15, 0.25]), (["BBB", "AAA"], 2022, [0.30, 0.20], [0.26, 0.15], [0.40, 0.30])))
+    both = methods.pair(first, second).set_index("iso3")
+    assert dict(both["difference"]) == {"AAA": 0.1, "BBB": 0.1}
+    assert dict(both["overlap"]) == {"AAA": True, "BBB": False}  # touching intervals count as overlapping
+    with pytest.raises(methods.MethodError):
+        methods.pair(first, second[:1])
+
+
+def test_yearly_median_refuses_two_sexes_and_missing_countries(data):
+    rows = {s: methods.all_over_time(data.country, "prevalence", s, "age_standardised", ["CMR", "KEN", "EGY"], (1990, 2022)) for s in schema.SEXES}
+    for wrong in (pd.concat(rows.values()), rows["women"][1:]):
+        with pytest.raises(methods.MethodError):
+            methods.median_by_year(wrong)
+
+
+@pytest.mark.parametrize("sex", schema.SEXES)
+def test_changes_and_yearly_medians_match_the_raw_file(data, raw, sex):
+    """AC-TRD-04: recomputed from the original file, without DIA's code."""
+    original, countries = raw[0], list(data.reference["iso3"])
+    pairs = methods.pair(*(methods.by_country(data.country, "prevalence", sex, year, "age_standardised") for year in (1990, 2022))).set_index("iso3")
+    medians = methods.median_by_year(methods.all_over_time(data.country, "prevalence", sex, "age_standardised", countries, (1990, 2022)))
+    for code in countries:
+        start, end = (original[code, sex, year] for year in (1990, 2022))
+        assert Decimal(repr(float(pairs.at[code, "difference"]))) == Decimal(repr(end[0])) - Decimal(repr(start[0]))
+        assert pairs.at[code, "overlap"] == (start[2] >= end[1] and end[2] >= start[1])
+    for year in schema.YEARS:
+        assert medians[year] == pytest.approx(statistics.median(original[code, sex, year][0] for code in countries), abs=1e-12)
+
+
+def test_age_profiles_match_the_raw_file(data):
+    with zipfile.ZipFile(next(RAW_DIR.glob("*age_specific*.zip"))) as archive, archive.open(archive.namelist()[0]) as file:
+        rows = [r for r in csv.DictReader(io.TextIOWrapper(file, encoding="utf-8-sig")) if r["ISO"] == "CMR" and r["Year"] == "2022"]
+    for sex, name in (("women", "Women"), ("men", "Men")):
+        original = {r["Age"]: r for r in rows if r["Sex"] == name}
+        for indicator, start in (("prevalence", 0), ("treated", 3)):
+            profile = methods.by_age(data.age, indicator, sex, 2022, "CMR")
+            assert list(profile["age_group"]) == list(schema.AGE_GROUPS[start:])
+            column = next(c for c in rows[0] if c.startswith("Prevalence" if indicator == "prevalence" else "Proportion") and "interval" not in c)
+            assert [float(original[g][column]) for g in profile["age_group"]] == list(profile["value"])

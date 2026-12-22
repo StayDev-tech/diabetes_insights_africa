@@ -2,6 +2,7 @@
 from dia import schema
 from dia.charts import style
 from dia.i18n import t
+from dia.i18n.format import change, with_interval
 from dia.ui import tokens
 
 
@@ -49,4 +50,35 @@ def subregion_strip(rows, medians, names, estimate_type, mode, limits, highlight
     fig.update_xaxes(tickvals=list(range(len(keys))), ticktext=[t(f"subregion.{key}").replace(" ", "<br>", 1) for key in keys],
                      range=[-0.5, len(keys) - 0.5], tickfont={"color": c["text"], "size": 13}, automargin=True)
     fig.update_yaxes(range=limits, ticksuffix=style.percent_suffix(), nticks=6)
+    return fig
+
+
+def women_and_men(pairs, names, year, estimate_type, mode, compact=False):
+    """One row per country: women and men joined by a line, with their intervals behind. `pairs` has women in _a and men in _b.
+
+    `compact`, for a phone: the names are written above the rows, so that the points use the whole width.
+    """
+    c, n = tokens.colours_of(mode), len(pairs)
+    fig = style.figure(mode, 62 + (48 if compact else 30) * n, t=36 if n > 20 else 12)
+    for sex, side, shift in (("women", "a", -0.17), ("men", "b", 0.17)):
+        y = [row + shift for row in range(n)]
+        fig.add_scatter(x=[v * 100 if v is not None else None for low, high in zip(pairs[f"lower_{side}"], pairs[f"upper_{side}"], strict=True) for v in (low, high, None)],
+                        y=[v for place in y for v in (place, place, None)], mode="lines", line={"color": c[sex], "width": 1.5}, opacity=0.4, hoverinfo="skip")
+    fig.add_scatter(x=[v * 100 if v is not None else None for a, b in zip(pairs["value_a"], pairs["value_b"], strict=True) for v in (a, b, None)],
+                    y=[v for row in range(n) for v in (row - 0.17, row + 0.17, None)], mode="lines", line={"color": c["text"], "width": 1.5}, hoverinfo="skip")
+    for sex, side, shift in (("women", "a", -0.17), ("men", "b", 0.17)):
+        tips = [f"<b>{names[row.iso3]}</b><br>{t(f'common.sex.{sex}')} \u00b7 {year}<br>"
+                f"{with_interval(getattr(row, f'value_{side}'), getattr(row, f'lower_{side}'), getattr(row, f'upper_{side}'))}<br>"
+                f"{t(f'estimate_type.{estimate_type}.name')}<br>{t('sexes.gap', change=change(row.value_b, row.value_a))}" for row in pairs.itertuples()]
+        fig.add_scatter(x=pairs[f"value_{side}"] * 100, y=[row + shift for row in range(n)], mode="markers", hoverinfo="text", text=tips,
+                        marker={"symbol": style.MARKERS[sex], "size": 10, "color": c[sex], "line": {"color": c["surface"], "width": 1.5}})
+    low, high = min(pairs["lower_a"].min(), pairs["lower_b"].min()) * 100, max(pairs["upper_a"].max(), pairs["upper_b"].max()) * 100
+    fig.update_xaxes(range=[max(0, low - 1), high + 1], ticksuffix=style.percent_suffix(), showgrid=True, gridcolor=c["grid"], nticks=4 if compact else 6, tickangle=0,
+                     side="top" if n > 20 else "bottom")
+    fig.update_yaxes(tickvals=list(range(n)), ticktext=[names[i] for i in pairs["iso3"]], range=[n - 0.5, -0.75 if compact else -0.5], showgrid=False, showticklabels=not compact,
+                     tickfont={"color": c["text"]}, ticklabelstandoff=6)
+    if compact:
+        for row, iso3 in enumerate(pairs["iso3"]):
+            fig.add_annotation(x=0, xref="paper", y=row - 0.42, text=names[iso3], showarrow=False, xanchor="left", yanchor="middle",
+                               font={"color": c["text"], "size": 14})
     return fig

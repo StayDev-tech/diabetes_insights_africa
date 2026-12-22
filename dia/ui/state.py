@@ -11,6 +11,8 @@ from dia import schema, settings
 INDICATORS = ("prevalence", "treated")
 VIEWS = ("map", "profile", "compare", "subregions")  # inside Explore Africa
 MAX_COMPARED = 5
+TREND_VIEWS = ("time", "sexes", "ages")  # inside Trends & Demographics
+SCOPES = ("africa", "subregion", "country", "countries")
 DEFAULTS = {
     "indicator": "prevalence",
     "estimate_type": "age_standardised",
@@ -19,6 +21,9 @@ DEFAULTS = {
     "country": None,
     "compare": (),  # in the order chosen by the visitor
     "view": "map",
+    "trend_view": "time",
+    "scope": "africa",
+    "period": (schema.YEARS[0], schema.YEARS[-1]),
 }
 
 
@@ -28,7 +33,10 @@ def _valid(name, text, countries):
         return int(text) if text.isascii() and text.isdigit() and int(text) in schema.YEARS else DEFAULTS[name]
     if name == "compare":
         return tuple(dict.fromkeys(code for code in text.split(",") if code in countries))[:MAX_COMPARED]
-    allowed = {"view": VIEWS, "indicator": INDICATORS, "estimate_type": schema.ESTIMATE_TYPES, "sex": schema.SEXES, "country": countries}
+    if name == "period":
+        years = [int(part) for part in text.split(",") if part.isascii() and part.isdigit() and int(part) in schema.YEARS]
+        return (years[0], years[1]) if len(years) == 2 and years[0] <= years[1] else DEFAULTS[name]
+    allowed = {"view": VIEWS, "trend_view": TREND_VIEWS, "scope": SCOPES, "indicator": INDICATORS, "estimate_type": schema.ESTIMATE_TYPES, "sex": schema.SEXES, "country": countries}
     return text if text in allowed[name] else DEFAULTS[name]
 
 
@@ -50,16 +58,19 @@ def start_selections(countries):
         if name not in st.session_state:
             text = st.query_params.get(name)
             st.session_state[name] = default if text is None else _valid(name, text, countries)
+            if name == "scope" and text is None and st.session_state.country:
+                st.session_state.scope = "country"  # a link to a country opens its own trend
 
 
 def _text(value):
-    return ",".join(value) if isinstance(value, tuple) else str(value)
+    return ",".join(map(str, value)) if isinstance(value, tuple) else str(value)
 
 
 def open_country(iso3):
     """Used by the map, the lists and the charts: choosing a country opens its profile."""
     st.session_state.country = iso3
     st.session_state.view = "profile"
+    st.session_state.scope = "country"
 
 
 def compare_country(iso3):

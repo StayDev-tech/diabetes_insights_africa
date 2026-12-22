@@ -35,6 +35,11 @@ def theme_mode():
     return "dark" if st.context.theme.type == "dark" else "light"
 
 
+def on_phone():
+    """What the browser says about itself. Used only to choose a more compact first display."""
+    return "Mobi" in (st.context.headers.get("User-Agent") or "")
+
+
 def styles():
     css = Path(__file__).with_name("style.css").read_text(encoding="utf-8")
     st.html(f"<style>{tokens.css_variables(theme_mode())}{css}</style>")
@@ -83,10 +88,11 @@ def attribution():
     block("dia-note", settings.NCD_RISC_ATTRIBUTION, t("about.terms"))
 
 
-def context_bar(reference, both_sexes=False, country=True, indicator=True):
-    """One line that always says what the figures below refer to."""
+def context_bar(reference, both_sexes=False, country=True, indicator=True, when=None, estimate=None):
+    """One line that always says what the figures below refer to. `when` and `estimate` replace the year and the estimate type."""
     state = st.session_state
-    parts = [t("common.sex.each") if both_sexes else t(f"common.sex.{state.sex}"), str(state.year), t(f"estimate_type.{state.estimate_type}.name")]
+    parts = [t("common.sex.each") if both_sexes else t(f"common.sex.{state.sex}"), when or str(state.year),
+             estimate or t(f"estimate_type.{state.estimate_type}.name")]
     if indicator:
         parts.append(t(f"indicator.{state.indicator}.short"))
     if state.country and country:

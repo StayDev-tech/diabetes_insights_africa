@@ -1,18 +1,19 @@
 """The pieces shared by the pages: filters, country selector, figure cards, chart panels, tables."""
 import html
 
+import pandas as pd
 import streamlit as st
 
 from dia import schema
 from dia.i18n import t
 from dia.i18n.countries import alphabetical
-from dia.i18n.format import EN_DASH, percent, with_interval
+from dia.i18n.format import EN_DASH, percent, signed_points, with_interval
 from dia.i18n.lookup import direction, language
 from dia.ui import layout, state
 
 MARKS = {"women": "\u25cf", "men": "\u25c6"}  # the same shapes as in the charts
 CHART_CONFIG = {"displayModeBar": False}
-FILTER_WIDTHS = {"indicator": 1.3, "estimate_type": 1.25, "sex": 0.95, "year": 1.1}
+FILTER_WIDTHS = {"indicator": 1.3, "estimate_type": 1.25, "sex": 0.95, "year": 1.1, "period": 1.1}
 
 
 def filters(*names):
@@ -20,8 +21,8 @@ def filters(*names):
     with st.container(key=f"filters_{names[0]}"):
         for column, name in zip(st.columns([FILTER_WIDTHS[n] for n in names], gap="medium"), names, strict=True):
             with column:
-                if name == "year":
-                    st.slider(t("filter.year"), schema.YEARS[0], schema.YEARS[-1], key="year", persist_state="session")
+                if name in ("year", "period"):  # the stored value is one year, or a pair of years
+                    st.slider(t(f"filter.{name}"), schema.YEARS[0], schema.YEARS[-1], key=name, persist_state="session")
                 else:
                     options, text = {"indicator": (state.INDICATORS, "indicator.{}.filter"),
                                      "estimate_type": (schema.ESTIMATE_TYPES, "estimate_type.{}.name"),
@@ -37,16 +38,23 @@ def country_options(names):
     return {"options": sorted(names, key=lambda code: alphabetical(names[code])), "format_func": lambda code: f"{names[code]} ({code})"}
 
 
-def country_search(names, name):
-    """Choosing a country opens its profile. `name` tells the two search boxes apart."""
+def country_search(names, name, label="filter.country"):
+    """Choosing a country opens it in every section. `name` tells the search boxes apart."""
     key = f"country_{name}_{language()}"  # one per language: labels are part of the widget
-    st.session_state[key] = st.session_state.country if name == "profile" else None
+    st.session_state[key] = None if name == "map" else st.session_state.country
 
     def chosen():
         if st.session_state[key]:
             state.open_country(st.session_state[key])
 
-    st.selectbox(t("filter.country"), **country_options(names), key=key, placeholder=t("filter.country.placeholder"), on_change=chosen)
+    st.selectbox(t(label), **country_options(names), key=key, placeholder=t("filter.country.placeholder"), on_change=chosen)
+
+
+def profile_link():
+    """From the trends or the age groups of a country to its profile."""
+    if st.button(t("trends.profile"), key="open_profile", icon=":material/public:"):
+        st.session_state.view = "profile"
+        st.switch_page("app_pages/explore_africa.py")
 
 
 def cards(*items):
@@ -114,7 +122,7 @@ def estimates_table(rows, key=None, on_select="ignore", height="auto", last=None
     """`rows`: text columns with translated names, and value, lower, upper. Sorting uses the exact values."""
     shown = rows.drop(columns=["value", "lower", "upper"])
     shown[t("table.estimate")] = rows["value"]
-    shown[t("table.interval")] = [with_interval(*bounds).split("(")[1][:-1] for bounds in zip(rows["value"], rows["lower"], rows["upper"], strict=True)]
+    shown[t("table.interval")] = [_interval_only(*bounds) for bounds in zip(rows["value"], rows["lower"], rows["upper"], strict=True)]
     if last:  # a less important column goes to the end
         shown[last] = shown.pop(last)
     st.dataframe(shown.style.format({t("table.estimate"): percent}), hide_index=True, key=key, on_select=on_select, selection_mode="single-row", height=height,
@@ -122,8 +130,35 @@ def estimates_table(rows, key=None, on_select="ignore", height="auto", last=None
                                 t("table.interval"): st.column_config.Column(width=92)})
 
 
+def comparison_table(pairs, leading, first, second, difference):
+    """`pairs` comes from methods.pair(). `leading` maps column titles to texts; the other names are column titles."""
+    shown = pd.DataFrame(leading)
+    shown[difference] = pairs["difference"]
+    for title, side in ((first, "a"), (second, "b")):
+        shown[title] = pairs[f"value_{side}"]
+        shown[t("table.interval_of", what=title)] = [_interval_only(*bounds) for bounds in
+                                                     zip(pairs[f"value_{side}"], pairs[f"lower_{side}"], pairs[f"upper_{side}"], strict=True)]
+    shown[t("table.intervals")] = [t("table.overlap") if overlap else t("table.apart") for overlap in pairs["overlap"]]
+    st.dataframe(shown.style.format({difference: signed_points, first: percent, second: percent}), hide_index=True,
+                 height="content" if len(shown) <= 10 else 400, column_config={t("table.country"): st.column_config.Column(width=170), difference: st.column_config.Column(width=115)})
+
+
+def crude_note():
+    """Crude values are never compared between countries without this reminder (docs/methodology.md, 12.2)."""
+    if st.session_state.estimate_type == "crude":
+        layout.note(t("method.crude"))
+
+
+def _interval_only(value, lower, upper):
+    return with_interval(value, lower, upper).split("(")[1][:-1]
+
+
 def _legend(kind):
-    body = f'<span><i class="dia-median"></i>{html.escape(t("chart.median"))}</span>' if kind == "median" else "".join(f'<span><span class="dia-{sex}" aria-hidden="true">{MARKS[sex]}</span> {html.escape(t(f"common.sex.{sex}"))}</span>' for sex in schema.SEXES)
+    if kind == "median":
+        body = f'<span><i class="dia-median"></i>{html.escape(t("chart.median"))}</span>'
+    else:
+        body = "".join(f'<span><span class="dia-{sex}" aria-hidden="true">{MARKS[sex]}</span> {html.escape(t(f"common.sex.{sex}"))}</span>'
+                       for sex in schema.SEXES)
     st.html(f'<div class="dia-legend" lang="{language()}" dir="{direction()}">{body}</div>')
 
 

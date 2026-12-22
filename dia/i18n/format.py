@@ -36,18 +36,26 @@ def with_interval(value, lower, upper, lang=None):
     return f"{percent(value, lang)} ({_points(lower, lang)[1]}{EN_DASH}{_points(upper, lang)[1]})"
 
 
+def signed_points(difference, lang=None):
+    """0.021 -> '+2.1'. The unit, percentage points, is written next to it or in the column title."""
+    rounded, text = _points(difference, lang or language())
+    return ("+" if rounded > 0 else MINUS if rounded < 0 else "") + text
+
+
 def change(start, end, lang=None):
     """Difference in percentage points, computed from the unrounded values."""
-    lang = lang or language()
-    difference = Decimal(repr(float(end))) - Decimal(repr(float(start)))
-    rounded, text = _points(difference, lang)
-    sign = "+" if rounded > 0 else MINUS if rounded < 0 else ""
-    return t("format.pp_change", lang, value=f"{sign}{text}")
+    exact = Decimal(repr(float(end))) - Decimal(repr(float(start)))
+    return t("format.pp_change", lang or language(), value=signed_points(exact, lang))
 
 
 def period(start, end):
     """Years are never grouped: '1990-2022' with an en dash."""
     return f"{int(start)}{EN_DASH}{int(end)}"
+
+
+def age_group(code):
+    """'18-19' becomes '18\u201319' with an en dash, and '85plus' becomes '85+'."""
+    return "85+" if code == "85plus" else code.replace("-", EN_DASH)
 
 
 def count(number, lang=None):

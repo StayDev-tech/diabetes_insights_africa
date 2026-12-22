@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 5 of 8 — Page Specifications |
-| Version | 1.3 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, 22 Dec 2026) |
+| Version | 1.4 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, v1.4 = display choices of Trends & Demographics, 22 Dec 2026) |
 | Date | 2026-12-20 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -282,9 +282,9 @@ Sub-views use a segmented control rather than tabs [APPROVED P-6; confirmed by T
 | Scope selector | One country · up to 5 countries · one sub-region · all Africa |
 | Content — country | Line chart 1990–2022, women and men, interval bands (age-standardised by default) |
 | Content — several countries | Small multiples (as B3) |
-| Content — sub-region or Africa | All countries as thin slate lines + **median of country estimates per year** as a navy line, one panel per sex (decision P-4). Labelled "Median of country estimates (each country counts equally)" |
+| Content — sub-region or Africa | All countries as thin slate lines + **median of country estimates per year** as a navy line, one panel per sex (decision P-4). Labelled "Median of country estimates (each country counts equally)". The interval bands of the countries are not drawn, because up to 54 bands would be unreadable; the intervals of the two chosen years are in the change table, and the reading guide says so (v1.4, approved 22 Dec 2026) |
 | Change table | For the selected scope and period (default 1990–2022): value at start, value at end (with intervals), change in percentage points, and the interval sentence of METH §7.5. No relative change ([APPROVED] METH §7.2) |
-| Notes | Callout: "Estimates come from a smoothed model; small year-to-year changes should not be interpreted" (METH §10.2 T-4). No projection after 2022 |
+| Notes | Callout: "Estimates come from a smoothed model; small year-to-year changes should not be interpreted" (METH §10.2 T-4). No projection after 2022. With crude estimates and more than one country, a note says that crude values should not be compared between countries; the same note is shown in B3 and C2 (v1.4, approved 22 Dec 2026) |
 | Filters | Indicator · Estimate type · Period (two-handle slider) |
 | Empty state | No scope selected: default to "All Africa" so the view is never empty |
 | Downloads | CSV of the series shown; chart PNG; change table CSV |
@@ -297,7 +297,7 @@ Sub-views use a segmented control rather than tabs [APPROVED P-6; confirmed by T
 | Content | (1) **Dumbbell chart** for the selected year: one row per country, women ● and men ◆ joined by a thin line, sorted by the difference (decision P-5). Up to 54 rows, filterable by sub-region. (2) Difference women − men in percentage points in the tooltip and table, with METH §7.5 wording. (3) Note: "Women and men are always shown separately; DIA does not compute a combined value" (FR-GEN-10) |
 | Filters | Indicator · Estimate type · Year · Sub-region |
 | Wording rule | "Estimated prevalence was higher among women than among men", never "women are at higher risk" (METH §11.1) |
-| Responsive | Mobile: filtered to one sub-region by default to keep the chart readable |
+| Responsive | Mobile: filtered to one sub-region by default to keep the chart readable; country names are written above the rows so that the points use the full width (v1.4, approved 22 Dec 2026) |
 | Downloads | CSV (country, women, men, intervals, difference); chart PNG |
 
 ### 7.4 Sub-view C3 — Age groups
@@ -427,4 +427,4 @@ A CSV file plus a metadata file (or a header block) with: source and full citati
 
 ---
 
-*End of PAGE_SPECIFICATIONS.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector, 22 Dec 2026.*
+*End of PAGE_SPECIFICATIONS.md v1.4 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector and v1.4 display choices of Trends & Demographics, 22 Dec 2026.*
