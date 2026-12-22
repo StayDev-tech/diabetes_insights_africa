@@ -2,10 +2,11 @@
 import csv
 import json
 import shutil
+from pathlib import Path
 
 import pytest
 
-from dia import schema
+from dia import schema, settings
 from pipeline import build_processed_data as pipeline
 from pipeline import checks
 
@@ -20,6 +21,18 @@ def test_all_checks_pass_and_manifest_is_complete(built):
     for field in ("dia_version", "built_at_utc", "python_version", "pandas_version"):
         assert manifest[field]
     assert manifest["values_compared_with_raw"] == (7128 + 53460) * 6
+
+
+def test_ncd_risc_attribution_is_exact_everywhere(built):
+    """Condition of NCD-RisC's permission: this exact text, and non-commercial use only."""
+    required = ("The estimates presented here are sourced from the NCD Risk Factor Collaboration (NCD-RisC) and are "
+                "publicly available at ncdrisc.org. The data should be interpreted in accordance with the methods and "
+                "limitations described in the relevant NCD-RisC publication(s).")
+    assert settings.NCD_RISC_ATTRIBUTION == required
+    assert (built[1]["attribution"], built[1]["terms_of_use"]) == (required, "Academic, non-commercial use only.")
+    for name in ("README.md", "data/README.md"):
+        text = (Path(pipeline.ROOT) / name).read_text(encoding="utf-8")
+        assert required in text and "non-commercial use only" in text, name
 
 
 def test_written_files_have_the_expected_structure(built):

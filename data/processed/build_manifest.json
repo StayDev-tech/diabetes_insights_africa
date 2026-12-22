@@ -1,0 +1,87 @@
+{
+  "attribution": "The estimates presented here are sourced from the NCD Risk Factor Collaboration (NCD-RisC) and are publicly available at ncdrisc.org. The data should be interpreted in accordance with the methods and limitations described in the relevant NCD-RisC publication(s).",
+  "terms_of_use": "Academic, non-commercial use only.",
+  "dia_version": "0.1.0",
+  "built_at_utc": "2026-12-22T15:24:46+00:00",
+  "python_version": "3.14.3",
+  "pandas_version": "3.1.2",
+  "raw_files": [
+    {
+      "name": "NCD_RisC_Lancet_2024_Diabetes_age_standardised_countries.csv",
+      "size_bytes": 2099720,
+      "sha256": "08b48df3cc1fe2c74847cc329790909bbfbdeb0756e228ca3df6147950dc8e25",
+      "download_date": "2026-12-18"
+    },
+    {
+      "name": "NCD_RisC_Lancet_2024_Diabetes_crude_countries.csv",
+      "size_bytes": 1956088,
+      "sha256": "7fcfe4bd3d1d64566d318707738aafbcc9aa0f40d2b1ddc62270b12fbc2bc0dd",
+      "download_date": "2026-12-18"
+    },
+    {
+      "name": "NCD_RisC_Lancet_2024_Diabetes_age_specific_countries.zip",
+      "size_bytes": 8827664,
+      "sha256": "f4a85eb82e7be2d8e3720187cd0a082677f2d3e5b2385b91f8577f83ad5b1d97",
+      "download_date": "2026-12-18"
+    }
+  ],
+  "processed_files": {
+    "country_estimates.csv": {
+      "rows": 7128
+    },
+    "age_specific_estimates.csv": {
+      "rows": 53460
+    }
+  },
+  "values_compared_with_raw": 363528,
+  "checks": {
+    "V-1": {
+      "description": "SHA-256 of each raw file equals the recorded value",
+      "result": "pass"
+    },
+    "V-2": {
+      "description": "Each raw file has exactly the 11 expected columns",
+      "result": "pass"
+    },
+    "V-3": {
+      "description": "54 countries, identical to the reference table",
+      "result": "pass"
+    },
+    "V-4": {
+      "description": "Years 1990 to 2022, 33 distinct values",
+      "result": "pass"
+    },
+    "V-5": {
+      "description": "Sexes are women and men only",
+      "result": "pass"
+    },
+    "V-6": {
+      "description": "country_estimates has 7,128 rows",
+      "result": "pass"
+    },
+    "V-7": {
+      "description": "age_specific_estimates has 53,460 rows",
+      "result": "pass"
+    },
+    "V-8": {
+      "description": "No duplicate key",
+      "result": "pass"
+    },
+    "V-9": {
+      "description": "All non-missing values are between 0 and 1",
+      "result": "pass"
+    },
+    "V-10": {
+      "description": "Lower bound <= estimate <= upper bound",
+      "result": "pass"
+    },
+    "V-11": {
+      "description": "Missing values only for treatment at ages 18-29",
+      "result": "pass"
+    },
+    "V-12": {
+      "description": "Every processed value equals its raw value",
+      "result": "pass"
+    }
+  }
+}

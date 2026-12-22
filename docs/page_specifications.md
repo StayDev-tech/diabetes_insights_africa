@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 5 of 8 — Page Specifications |
-| Version | 1.1 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026) |
+| Version | 1.2 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, 22 Dec 2026) |
 | Date | 2026-12-20 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -340,7 +340,9 @@ Sub-views use a segmented control rather than tabs [APPROVED P-6; confirmed by T
 
 ### 8.2 Licence condition [APPROVED — FR-DATA-07]
 
-Until NCD-RisC confirms the right to redistribute transformed data (PV-6):
+**Update 22 Dec 2026:** NCD-RisC confirmed this right (PV-6) for academic, non-commercial use only. Data downloads are therefore allowed. The Download Center shows the required attribution statement and the non-commercial notice next to the data (DATA_DICTIONARY.md §1.2).
+
+The rules below applied before the confirmation and remain the behaviour when the switch is off:
 
 - the global dataset cards are replaced by a card linking to the original NCD-RisC files, and
 - contextual CSV downloads are also suspended (they redistribute data too); chart PNG downloads remain available, since a chart is a visualisation with full attribution [APPROVED P-7 — to confirm with the licence answer].
@@ -349,7 +351,7 @@ The interface must handle both states with a single configuration switch, so no 
 
 ### 8.3 What every data download contains [APPROVED — FR-DL-03]
 
-A CSV file plus a metadata file (or a header block) with: source and full citation · indicator definitions and age ranges · estimate type · units (proportions 0–1 in the CSV, or percentages, per I18N/Doc 7 decision) · period · DIA version · download date · missing-value conventions · key limitations · the sex-separation note.
+A CSV file plus a metadata file (or a header block) with: source and full citation · the NCD-RisC attribution statement, word for word · the non-commercial notice · indicator definitions and age ranges · estimate type · units (proportions 0–1 in the CSV, or percentages, per I18N/Doc 7 decision) · period · DIA version · download date · missing-value conventions · key limitations · the sex-separation note.
 
 ---
 
@@ -425,4 +427,4 @@ A CSV file plus a metadata file (or a header block) with: source and full citati
 
 ---
 
-*End of PAGE_SPECIFICATIONS.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md. No file has been created in the local repository.*
+*End of PAGE_SPECIFICATIONS.md v1.2 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer, 22 Dec 2026.*

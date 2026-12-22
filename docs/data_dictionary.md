@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Document | 2 of 8 — Data Dictionary |
-| Version | 1.1 |
+| Version | 1.2 |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
-| Status | **Validated by the project owner on 18 Dec 2026; v1.1 (21 Dec 2026): short country names added to the reference table (approved I-4)** |
+| Status | **Validated by the project owner on 18 Dec 2026; v1.1 (21 Dec 2026): short country names added to the reference table (approved I-4); v1.2 (22 Dec 2026): answers received from NCD-RisC (PV-6, PV-8, PV-10)** |
 | Depends on | PROJECT_REQUIREMENTS.md v1.0 (validated 18 Dec 2026) |
 | Evidence base | (1) Local read-only inspection of the three raw files, 18 Dec 2026 (report `data_inspection_ncd_risc.md`); (2) NCD-RisC, *Lancet* 2024 (main text); (3) UN M49 standard |
 
@@ -51,11 +51,15 @@ Column names of the raw files are written in `code font`, exactly as they appear
 |---|---|---|
 | Licence of the paper | CC BY 4.0 | [VERIFIED — SOURCE] |
 | Licence of the Zenodo deposit (model code and input data) | CC BY 4.0 / BSD-3-Clause | [VERIFIED — SOURCE] |
-| Licence of the downloadable estimate files used by DIA | Not stated on the download page or the "About" page | [PENDING VERIFICATION] — PV-6 |
-| Right to use the data in DIA | Likely, with citation; not formally confirmed | [PENDING VERIFICATION] |
-| Right to redistribute transformed data (GitHub, Download Center) | Unknown | [PENDING VERIFICATION] — governs FR-DATA-06/07 |
+| Terms of the downloadable estimate files used by DIA | **Academic, non-commercial use only**, with the attribution statement below | [CONFIRMED BY NCD-RisC, 22 Dec 2026] — PV-6 |
+| Right to use the data in DIA | Yes, under these terms | [CONFIRMED BY NCD-RisC, 22 Dec 2026] |
+| Right to redistribute transformed data (GitHub, Download Center) | Yes, under the same terms: the request sent to NCD-RisC described the public GitHub repository and the CSV downloads, and permission was given for the use described | [CONFIRMED BY NCD-RisC, 22 Dec 2026] — governs FR-DATA-06/07 |
 
-> **[RECOMMENDATION]** Write to NCD-RisC to confirm both rights (use, and redistribution of transformed data with attribution). Until an answer is received, follow FR-DATA-07: no processed data on GitHub, and the Download Center links to the original files.
+**Required attribution statement** (word for word, wherever the data are shown or shared):
+
+> The estimates presented here are sourced from the NCD Risk Factor Collaboration (NCD-RisC) and are publicly available at ncdrisc.org. The data should be interpreted in accordance with the methods and limitations described in the relevant NCD-RisC publication(s).
+
+Rules: the English statement is never shortened, reworded or replaced by a translation (a translation may be shown next to it); the non-commercial limit is stated next to the data; no licence allowing commercial use may be applied to the data. The data terms are separate from any licence given to DIA's code. Public notice: `data/README.md`.
 
 ### 1.3 Provenance record
 
@@ -206,9 +210,8 @@ South Sudan (SSD) has estimates for every year from 1990, although it became ind
 
 | Item | Status |
 |---|---|
-| Estimates for SSD and SDN before 2011 refer to present-day territories | [PENDING VERIFICATION] — PV-8 (paper appendix) |
-
-Until verified, the About the Data page must not claim either interpretation.
+| South Sudan (SSD): estimates for the years before its formation apply to an equivalent territory | [CONFIRMED BY NCD-RisC, 22 Dec 2026] — PV-8 |
+| Sudan (SDN) before 2011 | [PENDING VERIFICATION] — not covered by the answer; DIA makes no claim |
 
 ### 6.5 Map geometry
 
@@ -307,7 +310,7 @@ Notes:
 | Statistical nature | 95% **credible** intervals: 2.5th and 97.5th percentiles of the posterior distribution of the Bayesian model | [VERIFIED — SOURCE] |
 | Plain-language meaning | Given the data and the model, the true value is very likely (95%) to lie between the two bounds | [RECOMMENDATION] wording, to align in METHODOLOGY.md |
 | Asymmetry | Bounds are not necessarily symmetric around the estimate; they must be displayed as published, not as "± x" | [RECOMMENDATION] |
-| Point estimate | Whether the central value is the posterior mean or median | [PENDING VERIFICATION] — PV-10 (paper appendix) |
+| Point estimate | The central value is the **posterior mean** | [CONFIRMED BY NCD-RisC, 22 Dec 2026] — PV-10 |
 | Consistency check | Lower ≤ estimate ≤ upper in every row of all files | [VERIFIED — FILE] (0 violations) |
 
 ---
@@ -507,8 +510,8 @@ Display names are **not** stored in these tables; they come from the reference t
 | L-8 | National level only | No sub-national or urban/rural analysis |
 | L-9 | Ends in 2022 | Never describe 2022 as "current" |
 | L-10 | Different age bases (18+ vs 30+) | Never combine the two indicators in one calculation |
-| L-11 | Border treatment for SSD/SDN before 2011 unclear (PV-8) | No claim until verified |
-| L-12 | Licence of the estimate files not stated (PV-6) | Redistribution on hold (FR-DATA-07) |
+| L-11 | South Sudan before its formation: estimates apply to an equivalent territory. Border treatment for Sudan before 2011 unclear (PV-8) | State the South Sudan fact; no claim about Sudan |
+| L-12 | Data allowed for academic, non-commercial use only (PV-6) | Attribution and non-commercial notice next to the data and in every download |
 
 ---
 
@@ -529,15 +532,16 @@ Display names are **not** stored in these tables; they come from the reference t
 | PV-11 | Download date | 18 Dec 2026 (owner) |
 | PV-12 | SHA-256 fingerprints | Recorded in §1.3 |
 | PV-9 | Temporal smoothing | Smooth non-linear trends by design (appendix), §7 |
+| PV-6 | Terms of use and redistribution | Resolved 22 Dec 2026: academic, non-commercial use only, with the required attribution, §1.2 |
+| PV-8 | South Sudan before its formation | Resolved 22 Dec 2026: equivalent territory, §6.4 (Sudan still pending) |
+| PV-10 | Central value | Resolved 22 Dec 2026: posterior mean |
 
 ### 16.2 Still pending
 
 | ID | Item | How to resolve |
 |---|---|---|
-| PV-6 | Licence of the estimate files; rights to use and to redistribute | Ask NCD-RisC |
 | PV-7 | African countries with no input data — provisional list in §6.2 (9 countries + Djibouti uncertain), to confirm | Appendix Figure 1, "Number of data sources used in this analysis, by country" (appendix p. 74, about page 76 in a PDF viewer; read visually), cross-checked with Appendix Table 1 "Data sources used in the analysis" (appendix p. 49): https://pmc.ncbi.nlm.nih.gov/articles/instance/7616842/bin/EMS200082-supplement-Appendix.pdf |
-| PV-8 | Border treatment for Sudan / South Sudan before 2011 | Paper appendix or NCD-RisC |
-| PV-10 | Central value = posterior mean or median | Paper appendix |
+| PV-8 (Sudan only) | Border treatment for Sudan before 2011 | Paper appendix or NCD-RisC |
 
 ---
 
@@ -551,4 +555,4 @@ Display names are **not** stored in these tables; they come from the reference t
 
 ---
 
-*End of DATA_DICTIONARY.md v1.1 — validated 18 Dec 2026, updated 21 Dec 2026. No file has been created in the local repository.*
+*End of DATA_DICTIONARY.md v1.2 — validated 18 Dec 2026, updated 21 and 22 Dec 2026.*

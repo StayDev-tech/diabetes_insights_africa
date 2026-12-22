@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 8 of 8 — Acceptance Criteria |
-| Version | 1.0 (validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved) |
+| Version | 1.1 (v1.0 validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved; v1.1 = answers from NCD-RisC, 22 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -142,8 +142,8 @@ These conventions are needed to decide pass/fail exactly. They are not defined p
 | AC-DATA-13 | NFR-02, TA §6.3 | Build manifest complete | AUTO | Manifest contains file names, sizes, SHA-256, download date, build date, Python and pandas versions, row counts, result of V-1…V-12, DIA version | 1.0+ | M |
 | AC-DATA-14 | FR-DATA-04 | App reads only processed data | AUTO + MAN | No reference to `data/raw` in `streamlit_app.py`, `app_pages/` or `dia/` (code search); app runs with `data/raw/` temporarily emptied (test copy of the repository) | 1.0+ | M |
 | AC-DATA-15 | DA-2 | Missing processed files handled | AUTO (AppTest) | With processed files absent, every page shows the translated "data not prepared" message and no traceback | 1.0+ | M |
-| AC-DATA-16 | FR-DATA-06 | Git exclusions | MAN | `git status` / `git check-ignore`: all of `data/raw/` ignored; `data/processed/` ignored except files listed individually; no exception added while PV-6 is unresolved | 1.0+ | M |
-| AC-DATA-17 🔒 | FR-DATA-07, P-7 | Licence gate | AUTO + MAN | While the redistribution right is unconfirmed: no DIA CSV can be downloaded anywhere in the app; the Download Center shows the NCD-RisC link instead; no processed data file is in the Git repository | 1.0+ | M |
+| AC-DATA-16 | FR-DATA-06 | Git exclusions | MAN | `git status` / `git check-ignore`: all of `data/raw/` ignored; `data/processed/` ignored except files listed individually; exceptions only for the two processed tables and the manifest (PV-6 resolved 22 Dec 2026) | 1.0+ | M |
+| AC-DATA-17 🔒 | FR-DATA-07, P-7 | Data terms and licence gate | AUTO + MAN | Right confirmed 22 Dec 2026, non-commercial only: the NCD-RisC attribution statement (exact text) and "non-commercial use only" are in the README, `data/README.md`, the manifest, the app and every data download. With the gate off: no DIA CSV can be downloaded anywhere in the app and the Download Center shows the NCD-RisC link instead | 1.0+ | M |
 | AC-DATA-18 | Reference table (DD §6.3, I-4) | Reference table valid | AUTO | 54 rows, unique ISO3, M49 codes and keys consistent with DD §6.2 (6/16/9/18/5), all name columns non-empty for released languages (MT-5) | 1.0+ | M |
 
 ### 3.2 Scientific integrity and methods (AC-SCI)
@@ -235,7 +235,7 @@ These conventions are needed to decide pass/fail exactly. They are not defined p
 | AC-DL-02 | FR-DL-02 | Contextual CSV | AUTO | When the gate is open: each contextual CSV contains exactly the rows of the current view (filters respected) | 1.0+ | M |
 | AC-DL-03 | I-7, NC-7 | CSV format | AUTO | UTF-8 **with BOM**; comma separator; `_pct` columns = stored value × 100 (≤ 4 decimals); empty cell for missing; English ASCII file name with ISO date | 1.0+ | M |
 | AC-DL-04 | I-6 | CSV language rules | AUTO | Column names and codes identical in every language; country-name column in the active language + ISO3 | 1.0+ | M |
-| AC-DL-05 | FR-DL-03, FR-DL-05, NFR-13, AC-9 | Metadata | AUTO + MAN | Every data download comes with plain-text metadata containing: full citation, definitions, age ranges, estimate type, units (%), period, data download date and SHA-256 source (from manifest), DIA version, missing-value convention, limitations, sex-separation note | 1.0+ | M |
+| AC-DL-05 | FR-DL-03, FR-DL-05, NFR-13, AC-9 | Metadata | AUTO + MAN | Every data download comes with plain-text metadata containing: full citation, NCD-RisC attribution statement (exact text), non-commercial notice, definitions, age ranges, estimate type, units (%), period, data download date and SHA-256 source (from manifest), DIA version, missing-value convention, limitations, sex-separation note | 1.0+ | M |
 | AC-DL-06 | FR-DL-04, UX §13.5, TA-5 | Chart PNG | MAN | For one chart of each type and the map: the PNG, opened outside DIA, shows title, subtitle (sex, year, estimate type), axis labels with units, legend, source line (and boundary disclaimer for maps), on a white background | 1.0+ | M |
 | AC-DL-07 | TA-5 | PNG on demand | AUTO + MAN | Images are generated only after a click; Plotly's own camera button is not shown | 1.0+ | M |
 | AC-DL-08 | FR-DL-06, I-6 | Download language | MAN | PNG, metadata and PDF in the active language; CSV per AC-DL-04 | 1.0+ | S |
@@ -252,11 +252,11 @@ These conventions are needed to decide pass/fail exactly. They are not defined p
 | AC-ABT-02 | FR-ABT-02 | Definitions | REV | Every indicator, crude vs age-standardised and 95% uncertainty intervals defined in plain language | 1.0+ | M |
 | AC-ABT-03 | FR-ABT-03, SC-1 | Coverage table | AUTO + MAN | 54 states with sub-region (M49 code and name) and availability; matches the reference table | 1.0+ | M |
 | AC-ABT-04 | FR-ABT-04 | Limitations | REV | All limitations of DD §15 / METH §13.2 stated, including countries with few or no surveys, no causality, no sub-national data, period ending 2022 | 1.0+ | M |
-| AC-ABT-05 | FR-ABT-05, NFR-13 | Citation, licence, acknowledgements | REV | Full citation; licence status stated truthfully (paper CC BY 4.0; data files' terms as confirmed or "awaiting confirmation"); acknowledgements | 1.0+ | M |
+| AC-ABT-05 | FR-ABT-05, NFR-13 | Citation, licence, acknowledgements | REV | Full citation; licence status stated truthfully (paper CC BY 4.0; data files: academic, non-commercial use only, with the exact NCD-RisC attribution statement); acknowledgements | 1.0+ | M |
 | AC-ABT-06 | FR-ABT-06, NFR-02 | DIA processing steps | REV | Steps P-1…P-11 summarised; manifest information (download date, fingerprints) shown | 1.0+ | M |
 | AC-ABT-07 | NC-3 | Rounding note | REV | One sentence explains that displayed differences come from unrounded values | 1.0+ | M |
 | AC-ABT-08 | NFR-12, TA §11.5, §15 | Privacy and third parties | REV | States that DIA collects no personal data and that the map loads its base geometry from Plotly's CDN | 1.0+ | M |
-| AC-ABT-09 | PV-8, PV-10 | Pending source facts | REV | No claim about pre-2011 Sudan/South Sudan borders or about mean vs median until confirmed | 1.0+ | M |
+| AC-ABT-09 | PV-8, PV-10 | Source facts confirmed by NCD-RisC | REV | States that central values are posterior means and that South Sudan estimates before its formation apply to an equivalent territory; no claim about Sudan before 2011 | 1.0+ | M |
 
 ### 3.9 Languages (AC-I18N)
 
@@ -539,10 +539,10 @@ Every Must requirement of Doc 1 has at least one criterion.
 
 | Pending item | Criteria affected | Until resolved |
 |---|---|---|
-| PV-6 licence (NCD-RisC answer) | AC-DATA-16, AC-DATA-17, AC-DL-01, AC-DL-02, AC-ABT-05 | Licence gate closed; CSV criteria tested with the gate opened **in a local test only**, to prove they work when allowed |
+| PV-6 licence (NCD-RisC answer) | AC-DATA-16, AC-DATA-17, AC-DL-01, AC-DL-02, AC-ABT-05 | **Resolved 22 Dec 2026** (non-commercial only): gate open in V1.0 |
 | PV-7 countries with no survey data | AC-SCI-19, AC-EXP-07 | Flag hidden |
-| PV-8 Sudan/South Sudan borders | AC-ABT-09 | No claim |
-| PV-10 mean vs median | AC-ABT-09 | Neutral wording ("central estimate") |
+| PV-8 Sudan borders before 2011 (South Sudan resolved 22 Dec 2026) | AC-ABT-09 | No claim about Sudan |
+| PV-10 mean vs median | AC-ABT-09 | **Resolved 22 Dec 2026:** posterior mean |
 | SP-1…SP-6 | AC-GEN-02, AC-EXP-05/06, AC-DL-06, AC-A11Y-06, AC-PERF | Fallbacks of TA §19 |
 | Arabic reviewer (D-6) | AC-I18N-14, all AC-RTL | V1.1 not released |
 
@@ -577,4 +577,4 @@ PROJECT_REQUIREMENTS.md v1.0 (§7, §8, §12); DATA_DICTIONARY.md v1.1 (§1.3, �
 
 ---
 
-*End of ACCEPTANCE_CRITERIA.md v1.0 — validated 21 Dec 2026. No file has been created in the local repository and no test has been run.*
+*End of ACCEPTANCE_CRITERIA.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 answers from NCD-RisC, 22 Dec 2026.*

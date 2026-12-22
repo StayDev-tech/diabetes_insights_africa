@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 1 of 8 — Project Requirements |
-| Version | 1.0 |
+| Version | 1.1 (v1.0 validated 18 Dec 2026; v1.1 = licence answer from NCD-RisC, 22 Dec 2026) |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 18 Dec 2026** |
@@ -303,7 +303,7 @@ Downloads are part of DIA's value proposition [APPROVED].
 | FR-DATA-04 | The dashboard reads only processed data; it does not recompute or alter estimates. | Must |
 | FR-DATA-05 | Automated checks confirm that values in processed files equal the corresponding raw values. | Must |
 | FR-DATA-06 | Only the **specific processed files that the application needs** may be made visible to Git, each listed by name as an exception in `.gitignore`. The rest of `data/processed/` (intermediate and temporary files) and all of `data/raw/` stay ignored. No exception is added before the licence check (PV-6). | Must |
-| FR-DATA-07 | The licence check distinguishes two rights: **(1) the right to use** the NCD-RisC data in DIA; **(2) the right to redistribute transformed data publicly**, through GitHub and through the Download Center. If right (2) is not confirmed, processed data are not published on GitHub, and the Download Center links users to the original NCD-RisC files instead of serving DIA's CSV files. | Must |
+| FR-DATA-07 | The licence check distinguishes two rights: **(1) the right to use** the NCD-RisC data in DIA; **(2) the right to redistribute transformed data publicly**, through GitHub and through the Download Center. If right (2) is not confirmed, processed data are not published on GitHub, and the Download Center links users to the original NCD-RisC files instead of serving DIA's CSV files. **Update 22 Dec 2026: both rights confirmed by NCD-RisC for academic, non-commercial use only, with the attribution statement of DATA_DICTIONARY.md §1.2.** | Must |
 
 ---
 
@@ -323,7 +323,7 @@ Downloads are part of DIA's value proposition [APPROVED].
 | NFR-10 | Reproducibility | A new user can recreate the environment and processed data from the README and `requirements.txt`. | Must |
 | NFR-11 | Maintainability | Readable, commented, modular Python code; separation of data processing, translations, charts and pages. | Must |
 | NFR-12 | Privacy | No collection of personal or health data; no accounts; no tracking beyond what the hosting platform does by default (to be documented). | Must |
-| NFR-13 | Attribution | NCD-RisC citation displayed in the app, the README and every download. | Must |
+| NFR-13 | Attribution | NCD-RisC citation, its required attribution statement (word for word, DATA_DICTIONARY.md §1.2) and the non-commercial limit displayed in the app, the README and every data download. | Must |
 | NFR-14 | Proportionality | No database, authentication, backend server or additional framework unless a concrete need is documented and approved. | Must |
 
 ---
@@ -379,7 +379,7 @@ Downloads are part of DIA's value proposition [APPROVED].
 | C-5 | **Framework.** Streamlit is designed for data apps, not for fine-grained UI control. RTL layout is not documented as a native feature; community workarounds exist ([example](https://discuss.streamlit.io/t/new-component-arabic-support/68508)). Multipage navigation is native via `st.Page` / `st.navigation` ([docs](https://docs.streamlit.io/develop/concepts/multipage-apps/page-and-navigation)). | RTL, responsive behaviour and chart export must be prototyped before being promised. |
 | C-6 | **Data publication.** `.gitignore` excludes `data/raw/*` and `data/processed/*` [APPROVED]. A deployed app needs access to processed data. | Resolved by D-4: only the specific processed files used by the application may be added, each by name as a `.gitignore` exception (FR-DATA-06), and only once the redistribution right is confirmed (FR-DATA-07, PV-6). Raw, intermediate and temporary files stay excluded. |
 | C-7 | **Environment.** Windows, VS Code, Python 3.14.3, existing `.venv` with pandas, numpy, matplotlib, seaborn, plotly, streamlit installed. | New dependencies need justification. |
-| C-8 | **Licensing.** The 2024 paper is published under CC BY 4.0. The licence or terms of the downloadable data files are not stated on the download page. | [PENDING VERIFICATION]: both the right to use and the right to redistribute transformed data must be confirmed (FR-DATA-07). The paper's licence does not automatically cover the data files. |
+| C-8 | **Licensing.** The 2024 paper is published under CC BY 4.0. The licence or terms of the downloadable data files are not stated on the download page. | Resolved 22 Dec 2026: NCD-RisC allows the use and the redistribution described to it, for **academic, non-commercial use only** and with its attribution statement (FR-DATA-07). The paper's CC BY 4.0 licence does not apply to the data files. |
 
 ### 11.2 Assumptions
 
@@ -453,7 +453,7 @@ All items below are **[FUTURE]** and require a separate scope discussion.
 | PV-3 | Which of the 54 states are present (by ISO-3 code) in each file. |
 | PV-4 | Structure, age groups and indicators of the age-specific file inside the ZIP. |
 | PV-5 | Missing-value conventions in each file. |
-| PV-6 | Licence or terms of use of the NCD-RisC data files, answering separately: (1) may the data be used in DIA? (2) may transformed data be redistributed publicly (GitHub, Download Center), and under which attribution conditions? |
+| PV-6 | Licence or terms of use of the NCD-RisC data files, answering separately: (1) may the data be used in DIA? (2) may transformed data be redistributed publicly (GitHub, Download Center), and under which attribution conditions? **Resolved 22 Dec 2026: yes to both, academic non-commercial use only, with the required attribution (DATA_DICTIONARY.md §1.2).** |
 | PV-7 | Which African countries had no survey data in the NCD-RisC model (supplementary material of the paper). |
 
 ---
@@ -482,4 +482,4 @@ All items below are **[FUTURE]** and require a separate scope discussion.
 
 ---
 
-*End of PROJECT_REQUIREMENTS.md v1.0 — validated 18 Dec 2026. No file has been created in the local repository.*
+*End of PROJECT_REQUIREMENTS.md v1.1 — v1.0 validated 18 Dec 2026; v1.1 licence answer, 22 Dec 2026.*

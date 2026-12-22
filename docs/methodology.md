@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 3 of 8 — Methodology |
-| Version | 1.1 (v1.0 validated 18 Dec 2026; v1.1 = numerical conventions referenced from ACCEPTANCE_CRITERIA.md, 21 Dec 2026) |
+| Version | 1.2 (v1.0 validated 18 Dec 2026; v1.1 = numerical conventions referenced from ACCEPTANCE_CRITERIA.md, 21 Dec 2026; v1.2 = posterior means and required attribution, 22 Dec 2026) |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 18 Dec 2026** |
@@ -58,7 +58,7 @@ NCD-RisC does not simply average surveys. It uses a **Bayesian hierarchical mode
 2. estimates a value for **every** country and year, including years and countries without surveys;
 3. lets each country borrow information from other countries through a geographical hierarchy (country → region → super-region → world). The fewer data a country has, the more its estimate is pulled towards its region, and the wider its uncertainty;
 4. models time trends as a linear component plus a **smooth non-linear component** (second-order random walk), so yearly series are smooth by construction (DD §7);
-5. produces, for each estimate, a full probability distribution (the "posterior"), summarised by a central value and a 95% credible interval.
+5. produces, for each estimate, a full probability distribution (the "posterior"), summarised by a central value (the posterior mean, confirmed by NCD-RisC on 22 Dec 2026) and a 95% credible interval.
 
 ### 2.2 Plain-language explanation for users [APPROVED 18 Dec 2026 — text proposed by the project owner]
 
@@ -474,6 +474,10 @@ Short citation (charts, PNG exports, footers):
 
 Full citation (About the Data, README, download metadata): as in DATA_DICTIONARY.md §17.
 
+Statement required by NCD-RisC (About the Data, Download Center, README, download metadata), word for word and always in English, with the notice "Academic, non-commercial use only" next to it:
+
+> The estimates presented here are sourced from the NCD Risk Factor Collaboration (NCD-RisC) and are publicly available at ncdrisc.org. The data should be interpreted in accordance with the methods and limitations described in the relevant NCD-RisC publication(s).
+
 The phrase "Processed by DIA" makes clear that the selection and presentation, not the estimates, are DIA's.
 
 ### 15.2 Reproducibility chain [APPROVED]
@@ -530,4 +534,4 @@ Any change to a rule of this document after validation must be recorded with its
 
 ---
 
-*End of METHODOLOGY.md v1.1 — v1.0 validated 18 Dec 2026; v1.1 minor update from ACCEPTANCE_CRITERIA.md. No file has been created in the local repository.*
+*End of METHODOLOGY.md v1.2 — v1.0 validated 18 Dec 2026; v1.1 minor update from ACCEPTANCE_CRITERIA.md; v1.2 posterior means and required attribution, 22 Dec 2026.*

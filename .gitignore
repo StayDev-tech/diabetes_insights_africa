@@ -19,6 +19,10 @@ __pycache__/
 data/raw/*
 data/processed/*
 !data/processed/.gitkeep
+# Accord NCD-RisC du 22 décembre 2026 : usage académique non commercial, voir data/README.md
+!data/processed/country_estimates.csv
+!data/processed/age_specific_estimates.csv
+!data/processed/build_manifest.json
 
 # Fichiers système
 .DS_Store

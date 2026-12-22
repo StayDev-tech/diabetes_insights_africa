@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 7 of 8 — Technical Architecture |
-| Version | 1.1 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026) |
+| Version | 1.2 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -242,7 +242,7 @@ diabetes_insights_africa/
 | Path | In Git? |
 |---|---|
 | `data/raw/*` | Never |
-| `data/processed/*` | No, except files listed **one by one** as exceptions in `.gitignore`, and only once the right to redistribute is confirmed (PV-6) |
+| `data/processed/*` | No, except files listed **one by one** as exceptions in `.gitignore`, now that the right to redistribute is confirmed (PV-6, 22 Dec 2026): `country_estimates.csv`, `age_specific_estimates.csv` and `build_manifest.json`. Terms and attribution: `data/README.md` |
 | `data/reference/countries_africa.csv` | Yes |
 | `static/fonts/*` | Yes, with their licence files (both fonts are distributed under the SIL Open Font License; to be confirmed from the downloaded packages) |
 | `.streamlit/secrets.toml` | Never (DIA needs no secrets; the rule prevents accidents) |
@@ -282,7 +282,8 @@ The pipeline turns the three raw NCD-RisC files into the two processed tables of
 - the date and time of the build;
 - the versions of Python and pandas used;
 - the row count of each processed table and the result of each check V-1…V-12;
-- the DIA version.
+- the DIA version;
+- the NCD-RisC attribution statement and the terms of use (v1.2).
 
 The app's About the Data page and every download's metadata read the source information from this manifest, so the displayed information always matches the data actually loaded.
 
@@ -513,7 +514,7 @@ Some UX rules (spacing tokens, RTL, card styles) need small CSS additions. Rules
 
 Percentages with `_pct` columns (value × 100, up to 4 decimals), UTF-8 with BOM, comma separator, empty cells for missing values, file names in English ASCII (I18N §13). Each CSV comes with its metadata (source and full citation, definitions, sex-separation note, limitations, DIA version, data download date from the manifest) (PS §8.3).
 
-**Licence gate** [APPROVED P-7]: a single setting in `dia/settings.py` turns CSV downloads on or off. Until NCD-RisC confirms the right to redistribute, it is off, and the Download Center shows the link to the NCD-RisC download page instead (FR-DATA-07). Turning it on later is a one-line change, with no page modified.
+**Licence gate** [APPROVED P-7]: a single setting in `dia/settings.py` turns CSV downloads on or off. NCD-RisC confirmed the right to redistribute on 22 Dec 2026 (academic, non-commercial use only), so it is on in V1.0, and every CSV carries the required attribution statement and the non-commercial notice. When it is off, the Download Center shows the link to the NCD-RisC download page instead (FR-DATA-07). Changing it is a one-line change, with no page modified.
 
 ### 13.3 PNG files [RECOMMENDATION — decision TA-5]
 
@@ -604,8 +605,8 @@ No online deployment is required by 27 December. V1.0 must run locally from a fr
 
 | Prerequisite | Why |
 |---|---|
-| Licence confirmation (PV-6) | A hosted app needs the processed files in the repository, which is redistribution |
-| `.gitignore` exceptions for the two processed files only (FR-DATA-06) | Data access for the hosted app |
+| Licence confirmation (PV-6): done, 22 Dec 2026, non-commercial only | A hosted app needs the processed files in the repository, which is redistribution |
+| `.gitignore` exceptions for the two processed files and the manifest only (FR-DATA-06): done, 22 Dec 2026 | Data access for the hosted app |
 | Chrome/Chromium on the host | PNG/PDF export; on Streamlit Community Cloud this would go through `packages.txt` on Debian 11 (CV-21); whether a recent enough Chromium is available there is [PENDING VERIFICATION] |
 | Hosting disclosure | Community Cloud hosts apps in the United States (CV-21); to be mentioned in About the Data (NFR-12) |
 
@@ -656,7 +657,7 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 | TR-5 | A Streamlit upgrade breaks the CSS layer | Medium over time | Medium | Exact versions; deliberate upgrades (§17.3) |
 | TR-6 | Base map CDN unreachable (offline use) | Low | Medium | Fallback geometry file (§11.4) |
 | TR-7 | Schedule pressure | High | High | Must-first order; PDF and shareable links movable (§20) |
-| TR-8 | Licence answer delayed | High | Low for V1.0 | Licence gate (§13.2); local run only (D-4) |
+| TR-8 | ~~Licence answer delayed~~ Closed 22 Dec 2026: answer received | — | — | Licence gate (§13.2) kept as a safety switch |
 
 ---
 
@@ -728,4 +729,4 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 
 ---
 
-*End of TECHNICAL_ARCHITECTURE.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 dark theme, 22 Dec 2026.*
+*End of TECHNICAL_ARCHITECTURE.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026.*

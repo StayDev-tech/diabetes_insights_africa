@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from dia import __version__, schema
+from dia import __version__, schema, settings
 from pipeline import checks
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -137,6 +137,8 @@ def build(raw_dir=RAW_DIR, reference_file=REFERENCE_FILE, output_dir=PROCESSED_D
     results["V-12"] = "pass"
 
     manifest = {
+        "attribution": settings.NCD_RISC_ATTRIBUTION,
+        "terms_of_use": settings.NCD_RISC_TERMS,
         "dia_version": __version__,
         "built_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "python_version": platform.python_version(),
