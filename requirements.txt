@@ -1,0 +1,10 @@
+# Diabetes Insights Africa (DIA): packages needed to run the app and the data pipeline.
+# Tested with Python 3.14.3 (Python 3.11 or later is required).
+# PNG export with kaleido also needs Google Chrome or Chromium installed.
+# Install: python -m pip install -r requirements.txt
+
+streamlit==1.68.0
+pandas==3.1.2
+plotly==7.2.0
+kaleido==1.5.2
+fpdf2==2.9.0

@@ -1,0 +1,5 @@
+# Diabetes Insights Africa (DIA): everything in requirements.txt plus the test tools.
+# Install: python -m pip install -r requirements-dev.txt
+
+-r requirements.txt
+pytest==9.2.0
