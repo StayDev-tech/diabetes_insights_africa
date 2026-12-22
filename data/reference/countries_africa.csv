@@ -1,0 +1,55 @@
+iso3,m49_subregion_code,m49_subregion_key,name_source,name_en,name_fr,name_ar,name_short_en,name_short_fr,name_short_ar
+DZA,015,northern_africa,Algeria,Algeria,Algérie,الجزائر,Algeria,Algérie,الجزائر
+EGY,015,northern_africa,Egypt,Egypt,Égypte,مصر,Egypt,Égypte,مصر
+LBY,015,northern_africa,Libya,Libya,Libye,ليبيا,Libya,Libye,ليبيا
+MAR,015,northern_africa,Morocco,Morocco,Maroc,المغرب,Morocco,Maroc,المغرب
+SDN,015,northern_africa,Sudan,Sudan,Soudan,السودان,Sudan,Soudan,السودان
+TUN,015,northern_africa,Tunisia,Tunisia,Tunisie,تونس,Tunisia,Tunisie,تونس
+BEN,011,western_africa,Benin,Benin,Bénin,بنن,Benin,Bénin,بنن
+BFA,011,western_africa,Burkina Faso,Burkina Faso,Burkina Faso,بوركينا فاسو,Burkina Faso,Burkina Faso,بوركينا فاسو
+CIV,011,western_africa,Cote d'Ivoire,Côte d’Ivoire,Côte d’Ivoire,كوت ديفوار,Côte d’Ivoire,Côte d’Ivoire,كوت ديفوار
+CPV,011,western_africa,Cabo Verde,Cabo Verde,Cabo Verde,كابو فيردي,Cabo Verde,Cabo Verde,كابو فيردي
+GHA,011,western_africa,Ghana,Ghana,Ghana,غانا,Ghana,Ghana,غانا
+GIN,011,western_africa,Guinea,Guinea,Guinée,غينيا,Guinea,Guinée,غينيا
+GMB,011,western_africa,Gambia,Gambia,Gambie,غامبيا,Gambia,Gambie,غامبيا
+GNB,011,western_africa,Guinea Bissau,Guinea-Bissau,Guinée-Bissau,غينيا - بيساو,Guinea-Bissau,Guinée-Bissau,غينيا - بيساو
+LBR,011,western_africa,Liberia,Liberia,Libéria,ليبريا,Liberia,Libéria,ليبريا
+MLI,011,western_africa,Mali,Mali,Mali,مالي,Mali,Mali,مالي
+MRT,011,western_africa,Mauritania,Mauritania,Mauritanie,موريتانيا,Mauritania,Mauritanie,موريتانيا
+NER,011,western_africa,Niger,Niger,Niger,النيجر,Niger,Niger,النيجر
+NGA,011,western_africa,Nigeria,Nigeria,Nigéria,نيجيريا,Nigeria,Nigéria,نيجيريا
+SEN,011,western_africa,Senegal,Senegal,Sénégal,السنغال,Senegal,Sénégal,السنغال
+SLE,011,western_africa,Sierra Leone,Sierra Leone,Sierra Leone,سيراليون,Sierra Leone,Sierra Leone,سيراليون
+TGO,011,western_africa,Togo,Togo,Togo,توغو,Togo,Togo,توغو
+AGO,017,middle_africa,Angola,Angola,Angola,أنغولا,Angola,Angola,أنغولا
+CAF,017,middle_africa,Central African Republic,Central African Republic,République centrafricaine,جمهورية أفريقيا الوسطى,Central African Republic,République centrafricaine,جمهورية أفريقيا الوسطى
+CMR,017,middle_africa,Cameroon,Cameroon,Cameroun,الكاميرون,Cameroon,Cameroun,الكاميرون
+COD,017,middle_africa,DR Congo,Democratic Republic of the Congo,République démocratique du Congo,جمهورية الكونغو الديمقراطية,DR Congo,RD Congo,الكونغو الديمقراطية
+COG,017,middle_africa,Congo,Congo,Congo,الكونغو,Congo,Congo,الكونغو
+GAB,017,middle_africa,Gabon,Gabon,Gabon,غابون,Gabon,Gabon,غابون
+GNQ,017,middle_africa,Equatorial Guinea,Equatorial Guinea,Guinée équatoriale,غينيا الاستوائية,Equatorial Guinea,Guinée équatoriale,غينيا الاستوائية
+STP,017,middle_africa,Sao Tome and Principe,Sao Tome and Principe,Sao Tomé-et-Principe,سان تومي وبرينسيبي,Sao Tome and Principe,Sao Tomé-et-Principe,سان تومي وبرينسيبي
+TCD,017,middle_africa,Chad,Chad,Tchad,تشاد,Chad,Tchad,تشاد
+BDI,014,eastern_africa,Burundi,Burundi,Burundi,بوروندي,Burundi,Burundi,بوروندي
+COM,014,eastern_africa,Comoros,Comoros,Comores,جزر القمر,Comoros,Comores,جزر القمر
+DJI,014,eastern_africa,Djibouti,Djibouti,Djibouti,جيبوتي,Djibouti,Djibouti,جيبوتي
+ERI,014,eastern_africa,Eritrea,Eritrea,Érythrée,إريتريا,Eritrea,Érythrée,إريتريا
+ETH,014,eastern_africa,Ethiopia,Ethiopia,Éthiopie,إثيوبيا,Ethiopia,Éthiopie,إثيوبيا
+KEN,014,eastern_africa,Kenya,Kenya,Kenya,كينيا,Kenya,Kenya,كينيا
+MDG,014,eastern_africa,Madagascar,Madagascar,Madagascar,مدغشقر,Madagascar,Madagascar,مدغشقر
+MOZ,014,eastern_africa,Mozambique,Mozambique,Mozambique,موزامبيق,Mozambique,Mozambique,موزامبيق
+MUS,014,eastern_africa,Mauritius,Mauritius,Maurice,موريشيوس,Mauritius,Maurice,موريشيوس
+MWI,014,eastern_africa,Malawi,Malawi,Malawi,ملاوي,Malawi,Malawi,ملاوي
+RWA,014,eastern_africa,Rwanda,Rwanda,Rwanda,رواندا,Rwanda,Rwanda,رواندا
+SOM,014,eastern_africa,Somalia,Somalia,Somalie,الصومال,Somalia,Somalie,الصومال
+SSD,014,eastern_africa,South Sudan,South Sudan,Soudan du Sud,جنوب السودان,South Sudan,Soudan du Sud,جنوب السودان
+SYC,014,eastern_africa,Seychelles,Seychelles,Seychelles,سيشيل,Seychelles,Seychelles,سيشيل
+TZA,014,eastern_africa,Tanzania,United Republic of Tanzania,République-Unie de Tanzanie,جمهورية تنزانيا المتحدة,Tanzania,Tanzanie,تنزانيا
+UGA,014,eastern_africa,Uganda,Uganda,Ouganda,أوغندا,Uganda,Ouganda,أوغندا
+ZMB,014,eastern_africa,Zambia,Zambia,Zambie,زامبيا,Zambia,Zambie,زامبيا
+ZWE,014,eastern_africa,Zimbabwe,Zimbabwe,Zimbabwe,زمبابوي,Zimbabwe,Zimbabwe,زمبابوي
+BWA,018,southern_africa,Botswana,Botswana,Botswana,بوتسوانا,Botswana,Botswana,بوتسوانا
+LSO,018,southern_africa,Lesotho,Lesotho,Lesotho,ليسوتو,Lesotho,Lesotho,ليسوتو
+NAM,018,southern_africa,Namibia,Namibia,Namibie,ناميبيا,Namibia,Namibie,ناميبيا
+SWZ,018,southern_africa,Eswatini,Eswatini,Eswatini,إسواتيني,Eswatini,Eswatini,إسواتيني
+ZAF,018,southern_africa,South Africa,South Africa,Afrique du Sud,جنوب أفريقيا,South Africa,Afrique du Sud,جنوب أفريقيا

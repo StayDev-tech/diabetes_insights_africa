@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 4 of 8 — UX/UI Guidelines |
-| Version | 1.1 (v1.0 validated 18 Dec 2026; v1.1 = no-data hatching removed after TECHNICAL_ARCHITECTURE.md TA-3, 21 Dec 2026) |
+| Version | 1.2 (v1.0 validated 18 Dec 2026; v1.1 = no-data hatching removed after TECHNICAL_ARCHITECTURE.md TA-3, 21 Dec 2026; v1.2 = dark theme added, 22 Dec 2026) |
 | Date | 2026-12-18 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 18 Dec 2026** |
@@ -155,7 +155,7 @@ Additional technical tokens:
 | Token | Hex | Use |
 |---|---|---|
 | `grid` | `#E6EBE9` | Chart gridlines |
-| `no-data` | `#E4E8E6` (v1.1: without hatching, which Plotly maps cannot draw — TA-3) | Map areas with no estimate in the dataset (e.g. Western Sahara) |
+| `no-data` | `#C9D0CD` (v1.2: slightly darker than `#E4E8E6`, to stand out on white; v1.1: without hatching, which Plotly maps cannot draw — TA-3) | Map areas with no estimate in the dataset (e.g. Western Sahara) |
 
 **Consequences.** DIA meets WCAG AA contrast for text and marks, with a palette that still looks like the approved one. Without these extensions, teal links and buttons would fail AA for text, and amber could not be used in charts.
 
@@ -189,6 +189,29 @@ The current logo concept uses navy, red and gold. Requirements for the adapted v
 | Clear space | At least the height of the "D" around the logo |
 | File | `images/branding/dia_logo.png` (and an SVG if available) |
 | Tagline | Not part of the logo until approved (provisional) |
+
+### 3.7 Dark theme [APPROVED 22 Dec 2026]
+
+V1.0 offers a light and a dark theme with the same layout. Each dark colour was chosen and measured for the dark surfaces; it is not an automatic inversion of the light one.
+
+| Semantic token | Dark value | Contrast on background / surface |
+|---|---|---|
+| `background` | `#0C1C25` | — |
+| `surface` | `#142D3A` (Deep Navy) | — |
+| `border` | `#2C4A57` | Decorative only |
+| `text-primary` | `#F4F7F5` (Soft Ivory) | 16.11 / 13.28 |
+| `text-secondary` | `#A9BEC4` | 8.98 / 7.40 |
+| Accent: links, buttons, selected state | `#5CC7BC` | 8.57 / 7.06 |
+| `amber`: highlighted country, note border | `#E8B45B` | 9.19 / 7.58 |
+| Note background | `#1D3843` | `text-primary` on it: 11.46 |
+| `grid` | `#24424F` | Decorative only |
+| `no-data` | `#4A5B63` | 2.46 / 2.02; always identified in the legend |
+| Women series | `#2FA79B` | 5.89 / 4.86 |
+| Men series | `#C98A2B` | 5.92 / 4.88 |
+
+Women/men in dark: worst-case CVD difference ΔE 13.3, above the 8 target (CA-5). The dark map ramp is in §14.2.
+
+**Logo.** The project owner's logo file is used unaltered. Its navy lettering is almost invisible on `surface` in dark (about 1.2:1), so on any dark area it is displayed on a white plate with rounded corners.
 
 ---
 
@@ -503,6 +526,14 @@ Single-hue teal ramp, light (lower estimate) to dark (higher estimate), **six cl
 
 Validated: lightness strictly increasing, visible steps, single hue, lightest class at 2.02:1 against white. Country borders in white (1 px) separate neighbours.
 
+**Dark theme (v1.2) [APPROVED 22 Dec 2026].** On a dark surface the ramp is reversed, so a higher estimate is **brighter** and still stands out most. The legend always shows the direction.
+
+| Class | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Hex | `#2F6F6C` | `#338A83` | `#45A79D` | `#6CC2B7` | `#9ADBD1` | `#CFF3EC` |
+
+Validated: lightness strictly increasing, single hue, lowest class at 2.46:1 against the dark surface. Country borders use `surface`. The class thresholds are identical in both themes.
+
 **Class thresholds — procedure** (the exact values cannot be set before the exploratory analysis, because they depend on the actual African range):
 
 1. Compute the minimum and maximum of the indicator for the 54 countries over **all years and both sexes** (separately for prevalence and for treatment, and for age-standardised and crude).
@@ -594,7 +625,7 @@ Streamlit has no documented native RTL mode; RTL requires custom styling or a co
 | CR-6 | Filters always above content, in the same order: indicator → estimate type → sex → year → country |
 | CR-7 | "How to read this chart" and source line under every chart |
 | CR-8 | Same empty/error messages for the same situation |
-| CR-9 | V1.0 uses a **light theme only** [RECOMMENDATION]; a dark theme would need its own validated colours and is [FUTURE] |
+| CR-9 | V1.0 offers a **light and a dark theme** [APPROVED 22 Dec 2026]. Each theme uses only its own validated tokens (§3.4 light, §3.7 dark); changing theme keeps every selection |
 
 ---
 
@@ -632,7 +663,7 @@ Streamlit has no documented native RTL mode; RTL requires custom styling or a co
 | U-8 | Top navigation with compact responsive layout | [APPROVED] with clarification | §10.2 |
 | U-9 | Type scale and 4 px spacing system | [APPROVED] | §5.3, §7 |
 | U-10 | Accessible companion list with the same essential information as the map; list first on mobile | [APPROVED] with clarification | §14.1, §17 |
-| U-11 | Light theme only in V1.0 | [APPROVED] | CR-9 |
+| U-11 | Light and dark themes in V1.0 (replaces "light theme only", v1.2) | [APPROVED] 22 Dec 2026 | §3.7, §14.2, CR-9 |
 | U-12 | Chronological left-to-right time axes in Arabic, to be tested | [APPROVED] with clarification | RTL-5 |
 
 ## 22. References
@@ -643,4 +674,4 @@ Streamlit has no documented native RTL mode; RTL requires custom styling or a co
 
 ---
 
-*End of UX_UI_GUIDELINES.md v1.1 — v1.0 validated 18 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md. No file has been created in the local repository.*
+*End of UX_UI_GUIDELINES.md v1.2 — v1.0 validated 18 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 dark theme, 22 Dec 2026.*

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 6 of 8 — Internationalisation and Localisation Guidelines |
-| Version | 1.2 (v1.0 validated 21 Dec 2026; v1.1 = folder location from TECHNICAL_ARCHITECTURE.md TA-8; v1.2 = rounding rule reference from ACCEPTANCE_CRITERIA.md) |
+| Version | 1.2 (v1.0 validated 21 Dec 2026; v1.1 = folder location from TECHNICAL_ARCHITECTURE.md TA-8; v1.2 = rounding rule reference from ACCEPTANCE_CRITERIA.md; v1.3 = official Arabic name of Northern Africa, 22 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -387,13 +387,13 @@ Arabic sentences often contain Latin text and numbers ("NCD-RisC", "ISO3", "12.4
 
 | M49 code | English (official M49) | French (official M49) | Arabic (official M49) |
 |---|---|---|---|
-| 015 | Northern Africa | Afrique septentrionale | شمال أفريقيا |
+| 015 | Northern Africa | Afrique septentrionale | أفريقيا الشمالية |
 | 011 | Western Africa | Afrique occidentale | غرب أفريقيا |
 | 017 | Middle Africa | Afrique centrale | وسط أفريقيا |
 | 014 | Eastern Africa | Afrique orientale | شرق أفريقيا |
 | 018 | Southern Africa | Afrique australe | الجنوب الأفريقي |
 
-The French and Arabic names above are [PENDING VERIFICATION] against the official UNSD M49 tables before implementation.
+The English, French and Arabic names above were checked against the official UNSD M49 tables on 22 Dec 2026 (https://unstats.un.org/unsd/methodology/m49/overview/). Only the Arabic name of Northern Africa needed a correction (v1.3).
 
 **Decision I-5 — "Middle Africa" in English** **[APPROVED 21 Dec 2026]**: the official English M49 name "Middle Africa" is unfamiliar to many readers, while French already says "Afrique centrale". Display **"Central Africa"** in the English interface, with the note "UN M49 name: Middle Africa" in the About the Data coverage table and in downloads (which keep the M49 code and official name). This keeps the classification unmodified ([APPROVED] D-2) while using a familiar label.
 
@@ -483,4 +483,4 @@ The exact acceptance thresholds for these tests are set in ACCEPTANCE_CRITERIA.m
 
 ---
 
-*End of I18N_GUIDELINES.md v1.2 — v1.0 validated 21 Dec 2026; v1.1 and v1.2 minor updates from TECHNICAL_ARCHITECTURE.md and ACCEPTANCE_CRITERIA.md. No file has been created in the local repository.*
+*End of I18N_GUIDELINES.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 and v1.2 minor updates from TECHNICAL_ARCHITECTURE.md and ACCEPTANCE_CRITERIA.md; v1.3 official Arabic name of Northern Africa, 22 Dec 2026.*

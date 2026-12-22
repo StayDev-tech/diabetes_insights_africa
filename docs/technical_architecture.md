@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 7 of 8 — Technical Architecture |
-| Version | 1.0 (validated 21 Dec 2026 — decisions TA-1 to TA-11 approved) |
+| Version | 1.1 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -463,18 +463,25 @@ Displaying the map makes the user's browser contact `cdn.plot.ly` to download th
 
 ### 12.1 Theme configuration (`.streamlit/config.toml`) [RECOMMENDATION]
 
-| Streamlit setting | UX token | Value |
-|---|---|---|
-| `base` | — | `light` ([APPROVED] light theme only) |
-| `backgroundColor` | background | `#F4F7F5` |
-| `secondaryBackgroundColor` | surface | `#FFFFFF` |
-| `textColor` | text-primary | `#142D3A` |
-| `primaryColor` | accent for interactive elements | `#127A72` (teal-dark, passes 4.5:1, UX §3) |
-| `linkColor` | link | `#127A72` |
-| `borderColor` | border | `#E2E8F0` |
-| `font` | body | Inter, with fallbacks |
-| `headingFont` | headings | Inter |
-| `fontFaces` | — | Inter and Noto Sans Arabic files from `static/fonts/` |
+Two themes since v1.1 [APPROVED 22 Dec 2026, UX CR-9]: colours are set in `[theme.light]` and `[theme.dark]`; fonts are common to both and set in `[theme]`.
+
+| Streamlit setting | UX token | Light | Dark |
+|---|---|---|---|
+| `backgroundColor` | background | `#F4F7F5` | `#0C1C25` |
+| `secondaryBackgroundColor` | surface | `#FFFFFF` | `#142D3A` |
+| `textColor` | text-primary | `#142D3A` | `#F4F7F5` |
+| `primaryColor` | accent for interactive elements | `#127A72` (teal-dark, passes 4.5:1, UX §3) | `#5CC7BC` |
+| `linkColor` | link | `#127A72` | `#5CC7BC` |
+| `borderColor` | border | `#E2E8F0` | `#2C4A57` |
+| `font` | body | Inter, with fallbacks | same |
+| `headingFont` | headings | Inter | same |
+| `fontFaces` | — | Inter and Noto Sans Arabic files from `static/fonts/` | same |
+
+**Behaviour (tested in the 22 Dec 2026 mockup, Streamlit 1.68.0).**
+- On a first visit the app follows the light or dark preference of the visitor's device.
+- The active theme is read with `st.context.theme.type`; Plotly figures and the CSS layer take their colours from the matching UX tokens.
+- Streamlit has no Python function to change the theme. DIA's button stores the choice in the browser under Streamlit's own key, then reloads the page. This key is internal to Streamlit, so it is re-checked at every upgrade (§17.3). Fallback: Streamlit's own menu.
+- Selections are kept through the reload by the page address (query parameters).
 
 ### 12.2 Fonts
 
@@ -721,4 +728,4 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 
 ---
 
-*End of TECHNICAL_ARCHITECTURE.md v1.0 — validated 21 Dec 2026. No file has been created in the local repository, no package installed, no code written.*
+*End of TECHNICAL_ARCHITECTURE.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 dark theme, 22 Dec 2026.*
