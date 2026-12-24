@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 5 of 8 — Page Specifications |
-| Version | 1.5 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, v1.4 = display choices of Trends & Demographics, 22 Dec 2026; v1.5 = format of the downloads, 24 Dec 2026) |
+| Version | 1.6 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, v1.4 = display choices of Trends & Demographics, 22 Dec 2026; v1.5 = format of the downloads, v1.6 = PDF country profile in one click, 24 Dec 2026) |
 | Date | 2026-12-20 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -322,7 +322,7 @@ Sub-views use a segmented control rather than tabs [APPROVED P-6; confirmed by T
 | 3. Main content | (1) **Global datasets**: `country_estimates` (54 countries, 1990–2022, both sexes, crude and age-standardised, both indicators); `age_specific_estimates`; `countries_africa` reference table. (2) **Documentation**: metadata file (source, citation, definitions, units, period, download date, DIA version, limitations, missing-value conventions); data dictionary summary. (3) **PDF country profile**: country selector + "Generate PDF" (Should). (4) **Original source**: link to the NCD-RisC download page and paper (FR-DL-08). (5) "How to cite DIA and NCD-RisC" box |
 | 4. Layout | Introduction (2 sentences) → cards for each download (title, description, format, size, row count, "Download") → citation box → note on contextual downloads |
 | 5. Components | Download cards, download buttons, country selector (PDF), callouts |
-| 6. Interactions | One click per download. PDF generation shows a spinner and then a download button |
+| 6. Interactions | One click per download. For the PDF country profile, the file is prepared after the click and the download starts by itself, a few seconds later (v1.6: one click instead of two) |
 | 7. Navigation behaviour | Stays in D |
 | 8. Data requirements | Processed tables, reference table, metadata, PDF template |
 | 9. Empty / error states | File generation error → error card with link to the original NCD-RisC data |
@@ -435,4 +435,4 @@ A CSV file plus a metadata file (or a header block) with: source and full citati
 
 ---
 
-*End of PAGE_SPECIFICATIONS.md v1.5 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector and v1.4 display choices of Trends & Demographics, 22 Dec 2026; v1.5 format of the downloads, 24 Dec 2026.*
+*End of PAGE_SPECIFICATIONS.md v1.6 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector and v1.4 display choices of Trends & Demographics, 22 Dec 2026; v1.5 format of the downloads and v1.6 PDF country profile in one click, 24 Dec 2026.*

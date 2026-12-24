@@ -133,7 +133,7 @@ def test_closed_gate_removes_every_data_download(monkeypatch):
     assert "Data downloads are not available" in page_text(open_app("downloads", lang="en"))
 
 
-@pytest.mark.parametrize(("page", "address", "n"), [("downloads", {}, 4), ("explore", {"view": "map"}, 2), ("explore", {"view": "profile", "country": "CMR"}, 6),
+@pytest.mark.parametrize(("page", "address", "n"), [("downloads", {}, 4), ("explore", {"view": "map"}, 2), ("explore", {"view": "profile", "country": "CMR"}, 7),
                                                     ("explore", {"view": "compare", "compare": "CMR,NGA"}, 5), ("explore", {"view": "subregions"}, 6),
                                                     ("trends", {}, 5), ("trends", {"trend_view": "sexes"}, 2), ("trends", {"trend_view": "ages", "country": "CMR"}, 2)])
 def test_every_view_offers_its_downloads(page, address, n):

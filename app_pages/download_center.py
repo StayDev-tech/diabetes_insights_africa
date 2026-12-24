@@ -6,9 +6,10 @@ import streamlit as st
 from dia import exports, settings
 from dia.data.loader import load
 from dia.i18n import language, t
+from dia.i18n.countries import country_names
 from dia.i18n.format import count
 from dia.ui import components as ui
-from dia.ui import layout
+from dia.ui import layout, state
 
 data, names = load(), ui.official_names()
 st.title(t("downloads.title"), anchor=False)
@@ -28,6 +29,16 @@ if settings.CSV_DOWNLOADS_ENABLED:
     layout.block("dia-source", t("downloads.views"))
 else:
     layout.note(t("downloads.closed"))
+
+if exports.images_available():
+    st.header(t("pdf.title"), anchor=False)
+    st.write(t("pdf.text"))
+    with st.container(key="profile_file"):
+        ui.country_search(country_names(data.reference), "downloads", "filter.country.choose")
+        if st.session_state.country:  # the latest year, age-standardised: the selections made in other sections are not visible here
+            ui.pdf_button(data, st.session_state.country, state.DEFAULTS["year"], state.DEFAULTS["estimate_type"])
+        else:
+            layout.block("dia-source", t("pdf.choose"))
 
 st.header(t("downloads.documentation"), anchor=False)
 st.write(t("downloads.documentation.text"))

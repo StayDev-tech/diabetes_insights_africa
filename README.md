@@ -18,7 +18,7 @@ DIA is an interactive dashboard, in English and French, built with Python and St
 | Download Center | The complete tables, their documentation, and how to cite them |
 | About the Data | Source, definitions, methods, coverage, limits, accessibility and privacy |
 
-Two indicators are available: the **prevalence** of diabetes (adults aged 18 and over) and the proportion of **people with diabetes** aged 30 and over who take **treatment**. Every chart can be downloaded as an image, and the data as a table with its source and explanations.
+Two indicators are available: the **prevalence** of diabetes (adults aged 18 and over) and the proportion of **people with diabetes** aged 30 and over who take **treatment**. Every chart can be downloaded as an image, and the data as a table with its source and explanations. Each country also has a three-page profile in PDF.
 
 ## Data source and terms of use
 
@@ -30,7 +30,7 @@ NCD Risk Factor Collaboration (NCD-RisC). Worldwide trends in diabetes prevalenc
 
 ## Install and start
 
-You need [Python](https://www.python.org/downloads/) 3.11 or later (DIA is developed with 3.14.3), [Git](https://git-scm.com/downloads), and Google Chrome to download charts as images. Without Chrome, DIA works but does not show the image buttons.
+You need [Python](https://www.python.org/downloads/) 3.11 or later (DIA is developed with 3.14.3), [Git](https://git-scm.com/downloads), and Google Chrome to download charts as images and country profiles as PDF. Without Chrome, DIA works but does not show these buttons.
 
 In the Windows Command Prompt:
 

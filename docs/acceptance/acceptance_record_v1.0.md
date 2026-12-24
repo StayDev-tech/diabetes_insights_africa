@@ -1,8 +1,8 @@
 # Acceptance record: DIA V1.0
 
-**Status: draft, not signed.** Written on 24 Dec 2026 during M6. Criteria: [acceptance_criteria.md](../acceptance_criteria.md).
+**Status: draft, not signed.** Written on 24 Dec 2026 during M6, completed with M7. Criteria: [acceptance_criteria.md](../acceptance_criteria.md).
 
-Of 148 criteria for V1.0: **141 pass**, 1 is waived by the owner, 5 wait for a check by the owner, 1 is not started (PDF country profile, M7).
+Of 148 criteria for V1.0: **142 pass**, 1 is waived by the owner, 5 wait for a check by the owner.
 
 ## 1. Environment
 
@@ -12,7 +12,7 @@ Of 148 criteria for V1.0: **141 pass**, 1 is waived by the owner, 5 wait for a c
   - `NCD_RisC_Lancet_2024_Diabetes_age_standardised_countries.csv`: `08b48df3cc1fe2c74847cc329790909bbfbdeb0756e228ca3df6147950dc8e25`
   - `NCD_RisC_Lancet_2024_Diabetes_crude_countries.csv`: `7fcfe4bd3d1d64566d318707738aafbcc9aa0f40d2b1ddc62270b12fbc2bc0dd`
   - `NCD_RisC_Lancet_2024_Diabetes_age_specific_countries.zip`: `f4a85eb82e7be2d8e3720187cd0a082677f2d3e5b2385b91f8577f83ad5b1d97`
-- Tests: 237 tests pass (24 Dec 2026). 363,528 processed values compared with the original files: 0 difference.
+- Tests: 245 tests pass (24 Dec 2026). 363,528 processed values compared with the original files: 0 difference.
 
 ## 2. Criteria
 
@@ -117,8 +117,8 @@ Of 148 criteria for V1.0: **141 pass**, 1 is waived by the owner, 5 wait for a c
 | AC-DL-05 | Metadata | M | Pass | `test_documentation_has_everything_needed_to_reuse_the_data` |
 | AC-DL-06 | Chart PNG | M | Pass | map, trend, comparison, strip and age images opened outside DIA |
 | AC-DL-07 | PNG on demand | M | Pass | built on click; Plotly's button hidden |
-| AC-DL-08 | Download language | S | Pass | images and explanations in French checked |
-| AC-DL-09 | PDF country profile | S | **Not started** | planned for M7 |
+| AC-DL-08 | Download language | S | Pass | images, explanations and PDF in French checked |
+| AC-DL-09 | PDF country profile | S | Pass | `tests/test_profile_pdf.py`: three pages for each of the 54 countries, statement of NCD-RisC on each page, all letters present in the embedded fonts. Read in French and English (Cameroon, DR Congo, Tanzania, South Sudan). 100 values of 5 files compared with the original files: 100/100 |
 | AC-DL-10 | Link to NCD-RisC | M | Pass | link present in both sections |
 | AC-DL-11 | Files open correctly | M | **To do by the owner** | read correctly in Python; to open once in Excel |
 | AC-DL-12 | Context survives outside DIA | M | Pass | source, definitions, period and units inside each file |
@@ -196,7 +196,7 @@ Of 148 criteria for V1.0: **141 pass**, 1 is waived by the owner, 5 wait for a c
 |---|---|---|---|---|
 | AC-PERF-01 | First load | S | Pass | median of 3 on a running server: 0.9 s (Overview), 1.7 s (map), 2.2 s (trends). On battery: 2.2, 4.6 and 6.4 s |
 | AC-PERF-02 | View update | S | Pass | 0.2 to 0.4 s; on battery 0.7 to 1.6 s |
-| AC-PERF-03 | Exports | S | Pass | 0.5 to 1.4 s after the first image (about 4 s) |
+| AC-PERF-03 | Exports | S | Pass | images: 0.5 to 1.7 s after the first one (4 to 8 s); PDF: 5 to 9 s, with a waiting sign on the button |
 
 | SEC | Criterion | Priority | Verdict | Evidence |
 |---|---|---|---|---|
@@ -211,7 +211,7 @@ Of 148 criteria for V1.0: **141 pass**, 1 is waived by the owner, 5 wait for a c
 | AC-REP-01 | Fresh-clone rebuild | M | **To do by the owner** | new copy: app started, data rebuilt and identical, with the installed packages. The complete installation from the README remains |
 | AC-REP-02 | Exact versions | M | Pass | `test_configuration` |
 | AC-REP-03 | Structure | M | Pass | read; the empty `app/` folder is not used |
-| AC-REP-04 | Tests | M | Pass | 237 tests pass (24 Dec 2026) |
+| AC-REP-04 | Tests | M | Pass | 245 tests pass (24 Dec 2026) |
 | AC-REP-05 | Attribution in README | M | Pass | read |
 | AC-REP-06 | Documentation | M | Pass | README written in M6 |
 | AC-REP-07 | Proportionality | M | Pass | Streamlit only |

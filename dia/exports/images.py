@@ -25,10 +25,11 @@ def images_available():
     return Chromium.find_browser(skip_local=False) is not None
 
 
-def _draw_chart(figure):
+def draw_figure(figure, width, scale=SCALE):
+    """A Plotly figure as an image, `width` points wide."""
     with _one_at_a_time:  # Chrome starts at the first image and stays open for the next ones
         kaleido.start_sync_server(silence_warnings=True)
-        data = figure.to_image(format="png", width=WIDTH - 2 * MARGIN, height=figure.layout.height, scale=SCALE)
+        data = figure.to_image(format="png", width=width, height=figure.layout.height, scale=scale)
     return Image.open(io.BytesIO(data)).convert("RGB")
 
 
@@ -73,7 +74,7 @@ def chart_png(draw_chart, lang, title, context, legend=(), notes=(), height=None
         figure = draw_chart(mode="light")
         figure.update_layout(paper_bgcolor=colours["surface"], plot_bgcolor=colours["surface"], height=height or figure.layout.height)
         source = [*notes, t("chart.source_line"), f"{settings.NCD_RISC_ATTRIBUTION} {t('about.terms')}"]
-    chart = _draw_chart(figure)
+    chart = draw_figure(figure, WIDTH - 2 * MARGIN)
     width = (WIDTH - 2 * MARGIN) * SCALE
     texts = [(line, font, colour, gap) for text, font, colour, gap in
              ((title, _font(26, 650), colours["text"], 36), (context, _font(16), colours["text-secondary"], 26)) for line in _lines(text, font, width)]

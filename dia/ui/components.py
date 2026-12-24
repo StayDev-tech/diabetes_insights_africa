@@ -144,6 +144,13 @@ def data_button(csv, name, contents, label):
     st.download_button(label, build, file_name(name, ".zip"), "application/zip", key=f"csv_{name}", icon=":material/download:", on_click="ignore", help=t("download.csv.help"))
 
 
+def pdf_button(data, iso3, year, estimate_type):
+    """The country profile to read or print. It holds charts, so it also needs Chrome."""
+    if exports.images_available():
+        st.download_button(t("pdf.button"), partial(exports.country_pdf, data, iso3, year, estimate_type, language()), file_name(f"profile_{iso3}_{year}_{estimate_type}", ".pdf"),
+                           "application/pdf", key=f"pdf_{iso3}", icon=":material/picture_as_pdf:", on_click="ignore", help=t("pdf.help"))
+
+
 def explanations(guide=None, table=None):
     if guide:
         with st.expander(t("chart.guide")):

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 7 of 8 — Technical Architecture |
-| Version | 1.4 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026; v1.3 = names of the export modules, v1.4 = two server settings found in M6, 24 Dec 2026) |
+| Version | 1.5 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026; v1.3 = names of the export modules, v1.4 = two server settings found in M6, v1.5 = PDF country profile as built in M7, 24 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -487,7 +487,7 @@ Two themes since v1.1 [APPROVED 22 Dec 2026, UX CR-9]: colours are set in `[them
 ### 12.2 Fonts
 
 Self-hosted files (CV-9), no external font service. In **exported** PNG and PDF:
-- PDF: fpdf2 embeds the same font files directly (no installation needed).
+- PDF: fpdf2 embeds two small files made from the same font (§13.4, v1.5).
 - PNG (Kaleido): headless Chrome uses fonts installed on the machine; whether Inter is available or a fallback sans-serif is used is [SPIKE] SP-5. Using a fallback font in PNG would be acceptable and documented.
 
 ### 12.3 CSS layer rules
@@ -508,7 +508,7 @@ Some UX rules (spacing tokens, RTL, card styles) need small CSS additions. Rules
 | Contextual CSV + metadata | `dia/exports/tables.py` and `package.py` | On click | Codes and columns in English; names and metadata in active language ([APPROVED] I-6) |
 | Global datasets (Download Center) | same | On click | same |
 | Chart PNG | `dia/exports/images.py` (Kaleido for the chart; Pillow for the title, legend and source around it) | On click | Active language |
-| PDF country profile (Should) | `dia/exports/pdf_profile` (fpdf2) | On click, with spinner (PS §8) | FR/EN in V1.0, AR in V1.1 ([APPROVED] D-5) |
+| PDF country profile (Should) | `dia/exports/profile_pdf.py` (fpdf2) | On click (PS §8) | FR/EN in V1.0, AR in V1.1 ([APPROVED] D-5) |
 
 ### 13.2 CSV files [APPROVED format, I-7]
 
@@ -527,7 +527,9 @@ Percentages with `_pct` columns (value × 100, up to 4 decimals), UTF-8 with BOM
 ### 13.4 PDF country profile [RECOMMENDATION — decision TA-6]
 
 - fpdf2, A4 portrait, fonts embedded, charts inserted as PNG images produced by Kaleido.
-- Content and order defined in PS §6.3 (country profile).
+- Content and order defined in PS §6.3 (country profile). As built (v1.5): three pages; both indicators have their trend, because a file has no selector; the sub-region context shows prevalence; the NCD-RisC statement and the terms of use are at the bottom of every page.
+- Year and estimate type: those of the country profile on screen. In the Download Center: 2022, age-standardised.
+- Fonts: two small files (`static/fonts/Inter-*-pdf.ttf`, about 40 KB each), made once from the variable font by `scripts/make_pdf_fonts.py`. Making them for each PDF took about 20 s.
 - Arabic (V1.1): text shaping enabled (`set_text_shaping`), which adds `uharfbuzz` to the requirements at that time (CV-17).
 - Developed only after all Must requirements are complete (FR-DL-07, [APPROVED] Should).
 
@@ -731,4 +733,4 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 
 ---
 
-*End of TECHNICAL_ARCHITECTURE.md v1.4 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026; v1.3 names of the export modules and v1.4 two server settings, 24 Dec 2026.*
+*End of TECHNICAL_ARCHITECTURE.md v1.5 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026; v1.3 names of the export modules and v1.4 two server settings and v1.5 PDF country profile, 24 Dec 2026.*
