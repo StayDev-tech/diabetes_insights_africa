@@ -1,15 +1,17 @@
 """The pieces shared by the pages: filters, country selector, figure cards, chart panels, tables."""
 import html
+from functools import partial
 
 import pandas as pd
 import streamlit as st
 
-from dia import schema
+from dia import exports, schema, settings
+from dia.data.loader import load_information
 from dia.i18n import t
 from dia.i18n.countries import alphabetical
 from dia.i18n.format import EN_DASH, percent, signed_points, with_interval
 from dia.i18n.lookup import direction, language
-from dia.ui import layout, state
+from dia.ui import layout, state, tokens
 
 MARKS = {"women": "\u25cf", "men": "\u25c6"}  # the same shapes as in the charts
 CHART_CONFIG = {"displayModeBar": False}
@@ -82,8 +84,14 @@ def chart_title():
     return t(f"indicator.{st.session_state.indicator}.title")
 
 
-def chart(figure, key, title, context, guide=None, summary=None, table=None, on_select="ignore", legend=None):
-    """`legend` is "sexes" or "median". A chart with its title, one-sentence summary, source, reading guide and data table."""
+def chart(draw, key, title, context, guide=None, summary=None, table=None, on_select="ignore", legend=None, csv=None, image_height=None, screen=None):
+    """A chart with its title, one-sentence summary, legend, source, reading guide, data table and downloads.
+
+    `draw` and `csv` are functools.partial objects: everything they need is fixed now, because the files are built
+    after a click, when the visitor's choices cannot be read. `draw` still needs the mode, light or dark.
+    `legend` is "sexes" or "median". `screen` holds options for the screen only, not for the image.
+    """
+    figure = draw(mode=layout.theme_mode(), **(screen or {}))
     with st.container(key=f"panel_{key}"):
         heading(title, context)
         if summary:
@@ -93,6 +101,41 @@ def chart(figure, key, title, context, guide=None, summary=None, table=None, on_
         st.plotly_chart(figure, theme=None, key=key, config=CHART_CONFIG, alt=summary or f"{title}. {context}", on_select=on_select, selection_mode="points")
         layout.block("dia-source", t("chart.source_short"))
         explanations(guide, table)
+        downloads(key, title, context, csv, draw, _legend_marks(legend), image_height=image_height)
+
+
+def _legend_marks(kind):
+    """The same legend, for the image: shape, colour, text. Images are always light."""
+    colours = tokens.colours_of("light")
+    if kind == "median":
+        return (("line", colours["text"], t("chart.median")),)
+    return tuple((shape, colours[sex], t(f"common.sex.{sex}")) for sex, shape in (("women", "circle"), ("men", "diamond"))) if kind == "sexes" else ()
+
+
+def official_names():
+    reference, _ = load_information()
+    return dict(zip(reference["iso3"], reference[f"name_{language()}"], strict=True))
+
+
+def file_name(name, ending):
+    """English and ASCII, with the date of the NCD-RisC data: dia_trend_CMR_prevalence_2026-12-18.png"""
+    return f"dia_{name}_{load_information()[1]['raw_files'][0]['download_date']}{ending}"
+
+
+def downloads(name, title, context, csv=None, draw=None, marks=(), notes=(), image_height=None):
+    """The data (table and explanations in one ZIP file) and the image of what is shown above."""
+    name = f"{name}_{st.session_state.indicator}"
+    with st.container(horizontal=True, key=f"downloads_{name}"):
+        if csv and settings.CSV_DOWNLOADS_ENABLED:
+            data_button(csv, name, f"{title}. {context}", t("download.csv"))
+        if draw and exports.images_available():
+            st.download_button(t("download.png"), partial(exports.chart_png, draw, language(), title, context, marks, notes, image_height), file_name(name, ".png"),
+                               "image/png", key=f"png_{name}", icon=":material/image:", on_click="ignore")
+
+
+def data_button(csv, name, contents, label):
+    build = partial(exports.zip_file, csv, file_name(name, ""), contents, load_information()[1], language())
+    st.download_button(label, build, file_name(name, ".zip"), "application/zip", key=f"csv_{name}", icon=":material/download:", on_click="ignore", help=t("download.csv.help"))
 
 
 def explanations(guide=None, table=None):
@@ -162,9 +205,12 @@ def _legend(kind):
     st.html(f'<div class="dia-legend" lang="{language()}" dir="{direction()}">{body}</div>')
 
 
-def class_legend(indicator, colours, step, no_data):
-    """Six classes with their bounds, then the neutral grey."""
+def classes(colours, step, no_data):
+    """The six classes with their bounds, then the neutral grey: (colour, text)."""
     unit = percent(0)[len(percent(0).rstrip("%\u202f")):]
-    items = [(colour, f"{i * step}{EN_DASH}{(i + 1) * step}{unit}") for i, colour in enumerate(colours)] + [(no_data, t("map.no_estimate"))]
-    body = "".join(f'<span><i style="background:{colour}"></i>{html.escape(text)}</span>' for colour, text in items)
+    return [(colour, f"{i * step}{EN_DASH}{(i + 1) * step}{unit}") for i, colour in enumerate(colours)] + [(no_data, t("map.no_estimate"))]
+
+
+def class_legend(indicator, colours, step, no_data):
+    body = "".join(f'<span><i style="background:{colour}"></i>{html.escape(text)}</span>' for colour, text in classes(colours, step, no_data))
     st.html(f'<div class="dia-legend" lang="{language()}" dir="{direction()}"><b>{html.escape(t(f"indicator.{indicator}.unit"))}</b>{body}</div>')

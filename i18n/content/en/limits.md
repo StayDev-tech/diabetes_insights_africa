@@ -1,0 +1,12 @@
+- **Modelled estimates.** They are not observed measurements, and they can differ from the result of a national survey.
+- **Uneven data.** Some countries had few or no surveys. Their estimates are more uncertain.
+- **National level only.** Nothing can be said about regions, cities or rural areas inside a country.
+- **The period ends in 2022.** The figures do not describe later years.
+- **Two indicators only.** There is nothing here about diagnosis, blood glucose control, complications, deaths or costs.
+- **Treatment means taking medication.** It does not measure the quality of care.
+- **Type 1 and type 2 diabetes are counted together.**
+- **Two different age ranges.** Prevalence covers adults aged 18 and over, treatment covers people with diabetes aged 30 and over. The two should not be combined in one calculation.
+- **No population figures.** DIA cannot give a number of people with diabetes or a prevalence for a group of countries.
+- **Women and men are always separate.** No combined value is published.
+- **No causes.** DIA describes estimates. It does not explain why they are high or low, or why they change.
+- **No individual use.** DIA does not diagnose diabetes or assess the risk of a person.

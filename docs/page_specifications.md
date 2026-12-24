@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 5 of 8 — Page Specifications |
-| Version | 1.4 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, v1.4 = display choices of Trends & Demographics, 22 Dec 2026) |
+| Version | 1.5 (v1.0 validated 21 Dec 2026; v1.1 = P-6 rationale updated after TECHNICAL_ARCHITECTURE.md TA-4, 21 Dec 2026; v1.2 = licence answer from NCD-RisC, v1.3 = indicator selector on the country profile, v1.4 = display choices of Trends & Demographics, 22 Dec 2026; v1.5 = format of the downloads, 24 Dec 2026) |
 | Date | 2026-12-20 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -353,6 +353,14 @@ The interface must handle both states with a single configuration switch, so no 
 
 A CSV file plus a metadata file (or a header block) with: source and full citation · the NCD-RisC attribution statement, word for word · the non-commercial notice · indicator definitions and age ranges · estimate type · units (proportions 0–1 in the CSV, or percentages, per I18N/Doc 7 decision) · period · DIA version · download date · missing-value conventions · key limitations · the sex-separation note.
 
+**Format chosen (v1.5, approved 24 Dec 2026):**
+
+- Each data download is **one ZIP file** with the table (`.csv`) and its explanations (`_metadata.txt`, in the active language), so that a table is not separated from its source.
+- Every row of the NCD-RisC estimates also has a `source` column with a short source and the non-commercial notice, in case the two files are separated.
+- Estimates are percentages with at most 4 decimals (`_pct` columns, I18N §13).
+- Images are always on a white background, also in dark mode, and contain the exact NCD-RisC attribution statement.
+- File names carry the date on which the NCD-RisC files were downloaded, not the date of the click.
+
 ---
 
 ## 9. Section E — About the Data
@@ -427,4 +435,4 @@ A CSV file plus a metadata file (or a header block) with: source and full citati
 
 ---
 
-*End of PAGE_SPECIFICATIONS.md v1.4 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector and v1.4 display choices of Trends & Demographics, 22 Dec 2026.*
+*End of PAGE_SPECIFICATIONS.md v1.5 — v1.0 validated 21 Dec 2026; v1.1 minor update from TECHNICAL_ARCHITECTURE.md; v1.2 licence answer and v1.3 indicator selector and v1.4 display choices of Trends & Demographics, 22 Dec 2026; v1.5 format of the downloads, 24 Dec 2026.*

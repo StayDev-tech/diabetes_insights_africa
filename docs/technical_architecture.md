@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 7 of 8 — Technical Architecture |
-| Version | 1.2 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026) |
+| Version | 1.3 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026; v1.3 = names of the export modules, 24 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -505,9 +505,9 @@ Some UX rules (spacing tokens, RTL, card styles) need small CSS additions. Rules
 
 | Download | Built by | When | Language |
 |---|---|---|---|
-| Contextual CSV + metadata | `dia/exports/csv_export` | On click | Codes and columns in English; names and metadata in active language ([APPROVED] I-6) |
+| Contextual CSV + metadata | `dia/exports/tables.py` and `package.py` | On click | Codes and columns in English; names and metadata in active language ([APPROVED] I-6) |
 | Global datasets (Download Center) | same | On click | same |
-| Chart PNG | `dia/exports/png_export` (Kaleido) | On click | Active language |
+| Chart PNG | `dia/exports/images.py` (Kaleido for the chart; Pillow for the title, legend and source around it) | On click | Active language |
 | PDF country profile (Should) | `dia/exports/pdf_profile` (fpdf2) | On click, with spinner (PS §8) | FR/EN in V1.0, AR in V1.1 ([APPROVED] D-5) |
 
 ### 13.2 CSV files [APPROVED format, I-7]
@@ -729,4 +729,4 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 
 ---
 
-*End of TECHNICAL_ARCHITECTURE.md v1.1 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026.*
+*End of TECHNICAL_ARCHITECTURE.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026; v1.3 names of the export modules, 24 Dec 2026.*

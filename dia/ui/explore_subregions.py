@@ -1,8 +1,10 @@
 """Explore Africa, view 4: the five M49 sub-regions, described by the estimates of their countries."""
+from functools import partial
+
 import pandas as pd
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema
 from dia.charts import style
 from dia.i18n import t
 from dia.i18n.format import percent
@@ -24,9 +26,12 @@ def show(data, names):
         medians = {key: summary.median for key, summary in summaries.items()}
         key = f"strip_{sex}"
         with column:
-            ui.chart(charts.subregion_strip(rows, medians, names, chosen.estimate_type, layout.theme_mode(), limits, highlight), key, ui.chart_title(),
-                     ui.subtitle(sex), "guide.strip", legend="median", on_select=lambda key=key: ui.clicked_country(key, names))
+            ui.chart(partial(charts.subregion_strip, rows, medians, names, chosen.estimate_type, limits=limits, highlight=highlight), key, ui.chart_title(),
+                     ui.subtitle(sex), "guide.strip", legend="median", on_select=lambda key=key: ui.clicked_country(key, names),
+                     csv=partial(exports.estimates, rows, ui.official_names(), chosen.indicator, chosen.estimate_type))
             st.dataframe(pd.DataFrame([{
                 t("table.subregion"): t(f"subregion.{region}"), t("table.countries"): s.n, t("table.median"): percent(s.median),
                 t("table.lowest"): f"{percent(s.lowest)} ({names[s.lowest_country]})", t("table.highest"): f"{percent(s.highest)} ({names[s.highest_country]})",
             } for region, s in summaries.items()]), hide_index=True, key=f"summary_{sex}")
+            ui.downloads(f"subregions_{sex}", t("subregions.contents"), ui.subtitle(sex),
+                         partial(exports.subregion_medians, {(region, sex): s for region, s in summaries.items()}, chosen.indicator, chosen.estimate_type, chosen.year))

@@ -1,8 +1,10 @@
 """Explore Africa, view 2: everything essential about one country. Women and men are always shown apart."""
+from functools import partial
+
 import pandas as pd
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema, settings
 from dia.charts import style
 from dia.i18n import t
 from dia.i18n.format import EN_DASH, percent, period, with_interval
@@ -35,6 +37,9 @@ def show(data, names):
     _trend(data.country, country, name)
     _crude_and_standardised(data.country, country)
     _neighbours(data.country, country, name, names, region)
+    if settings.CSV_DOWNLOADS_ENABLED:
+        rows = data.country[data.country["iso3"] == country]
+        ui.data_button(partial(exports.full_table, rows, ui.official_names()), f"country_{country}", t("download.country.contents", country=name), t("download.country"))
     with st.container(horizontal=True, key="profile_links"):
         st.button(t("profile.compare"), key="add_to_compare", icon=":material/compare_arrows:", on_click=state.compare_country, args=(country,))
         st.page_link("app_pages/trends_demographics.py", label=t("profile.trends"), icon=":material/show_chart:")
@@ -63,7 +68,7 @@ def _trend(table, country, name):
     shown = both[["value", "lower", "upper"]].copy()
     shown.insert(0, t("table.year"), both["year"].astype(str))
     shown.insert(0, t("table.sex"), ui.sex_names(both))
-    ui.chart(charts.trend(by_sex, chosen.estimate_type, layout.theme_mode(), style.value_range(*by_sex.values()), chosen.year), "trend",
+    ui.chart(partial(charts.trend, by_sex, chosen.estimate_type, limits=style.value_range(*by_sex.values()), year=chosen.year), f"trend_{country}",
              f"{name} \u00b7 {ui.chart_title()}", ui.subtitle(year=period(FIRST, LAST)), "guide.trend", table=shown, legend="sexes")
 
 
@@ -83,7 +88,7 @@ def _crude_and_standardised(table, country):
 
 
 def _neighbours(table, country, name, names, region):
-    chosen, mode = st.session_state, layout.theme_mode()
+    chosen = st.session_state
     st.header(t("profile.context", subregion=t(f"subregion.{region}")), anchor=False)
     groups = {}
     columns = ["value", "lower", "upper"]
@@ -97,7 +102,8 @@ def _neighbours(table, country, name, names, region):
         shown.insert(0, t("table.country"), rows["iso3"].map(names))
         own = rows.set_index("iso3").loc[country]
         with column:
-            ui.chart(charts.country_dots({sex: rows}, names, chosen.estimate_type, mode, limits, country, summary.median), f"context_{sex}", ui.chart_title(),
+            ui.chart(partial(charts.country_dots, {sex: rows}, names, chosen.estimate_type, limits=limits, highlight=country, median=summary.median), f"context_{country}_{sex}", ui.chart_title(),
                      ui.subtitle(sex), "guide.context", t("profile.context.summary", country=name, value=with_interval(own["value"], own["lower"], own["upper"]),
-                                                         median=percent(summary.median), n=summary.n), shown, legend="median")
+                                                         median=percent(summary.median), n=summary.n), shown, legend="median",
+                     csv=partial(exports.estimates, rows, ui.official_names(), chosen.indicator, chosen.estimate_type))
     layout.block("dia-source", t("method.equal_weight"), t("method.no_interval"))

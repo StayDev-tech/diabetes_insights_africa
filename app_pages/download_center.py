@@ -1,12 +1,43 @@
-"""Download Center. The files themselves arrive with M5."""
+"""Download Center: the complete tables, their documentation, and how to cite them."""
+from functools import partial
+
 import streamlit as st
 
-from dia import settings
-from dia.i18n import t
+from dia import exports, settings
+from dia.data.loader import load
+from dia.i18n import language, t
+from dia.i18n.format import count
+from dia.ui import components as ui
 from dia.ui import layout
 
+data, names = load(), ui.official_names()
 st.title(t("downloads.title"), anchor=False)
-layout.note(t("msg.under_construction"), t("downloads.planned"))
-st.header(t("about.attribution.title"), anchor=False)
+st.write(t("downloads.intro"))
+
+if settings.CSV_DOWNLOADS_ENABLED:
+    st.header(t("downloads.tables"), anchor=False)
+    tables = (("country_estimates", partial(exports.full_table, data.country, names), len(data.country)),
+              ("age_specific_estimates", partial(exports.full_table, data.age, names), len(data.age)),
+              ("countries_africa", partial(exports.reference_table, data.reference), len(data.reference)))
+    for column, (name, build, rows) in zip(st.columns(3, gap="medium"), tables, strict=True):
+        with column.container(border=True, height="stretch", key=f"card_{name}"):
+            st.subheader(t(f"downloads.{name}.title"), anchor=False)
+            st.write(t(f"downloads.{name}.text"))
+            layout.block("dia-source", t("downloads.format", rows=count(rows)))
+            ui.data_button(build, name, t(f"downloads.{name}.text"), t("downloads.button"))
+    layout.block("dia-source", t("downloads.views"))
+else:
+    layout.note(t("downloads.closed"))
+
+st.header(t("downloads.documentation"), anchor=False)
+st.write(t("downloads.documentation.text"))
+with st.container(horizontal=True, key="documentation_links"):
+    st.download_button(t("downloads.documentation.button"), exports.documentation(data.manifest, language()).encode("utf-8-sig"), ui.file_name("documentation", ".txt"),
+                       "text/plain", key="documentation", icon=":material/description:", on_click="ignore")
+    st.link_button(t("downloads.original_files"), settings.NCD_RISC_DOWNLOAD_URL, icon=":material/open_in_new:")
+
+st.header(t("downloads.cite"), anchor=False)
 layout.attribution()
-st.link_button(t("downloads.original_files"), settings.NCD_RISC_DOWNLOAD_URL, icon=":material/open_in_new:")
+st.write(t("downloads.cite.text"))
+st.code(settings.NCD_RISC_CITATION, language=None, wrap_lines=True)
+st.code(t("downloads.cite.dia", url=settings.GITHUB_URL), language=None, wrap_lines=True)

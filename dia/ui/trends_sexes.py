@@ -1,7 +1,9 @@
 """Trends & Demographics, view 2: the difference between women and men in each country."""
+from functools import partial
+
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema
 from dia.i18n import t
 from dia.ui import components as ui
 from dia.ui import layout
@@ -31,8 +33,9 @@ def show(data, names):
     pairs = pairs.sort_values(["difference", "iso3"], ascending=[False, True]).reset_index(drop=True)
     women = pairs["difference"] > 0
     summary = t("sexes.summary", year=chosen.year, women=int(women.sum()), men=int((pairs["difference"] < 0).sum()), n=len(pairs), apart=int((~pairs["overlap"]).sum()))
-    ui.chart(charts.women_and_men(pairs, names, chosen.year, chosen.estimate_type, layout.theme_mode(), layout.on_phone()), "sexes", ui.chart_title(),
-             f"{ui.subtitle()} \u00b7 {t('sexes.order')}", "guide.sexes", summary, legend="sexes")
+    ui.chart(partial(charts.women_and_men, pairs, names, chosen.year, chosen.estimate_type), "sexes", ui.chart_title(),
+             f"{ui.subtitle()} \u00b7 {t('sexes.order')}", "guide.sexes", summary, legend="sexes", screen={"compact": layout.on_phone()},
+             csv=partial(exports.comparison, pairs, ui.official_names(), chosen.indicator, chosen.estimate_type, "women", "men", year=chosen.year))
     st.header(t("sexes.table"), anchor=False)
     ui.comparison_table(pairs, {t("table.country"): pairs["iso3"].map(names)}, t("common.sex.women"), t("common.sex.men"), t("table.women_minus_men"))
     layout.block("dia-source", t("sexes.table.note"), t("chart.source_short"))

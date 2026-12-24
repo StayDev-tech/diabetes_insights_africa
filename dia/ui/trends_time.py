@@ -1,8 +1,10 @@
 """Trends & Demographics, view 1: change over time for a country, a few countries, a sub-region or all of Africa."""
+from functools import partial
+
 import pandas as pd
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema
 from dia.charts import style
 from dia.i18n import t
 from dia.i18n.format import percent, period
@@ -69,8 +71,9 @@ def _one_country(table, country, names):
     shown = both[["value", "lower", "upper"]].copy()
     shown.insert(0, t("table.year"), both["year"].astype(str))
     shown.insert(0, t("table.sex"), ui.sex_names(both))
-    ui.chart(charts.trend(by_sex, chosen.estimate_type, layout.theme_mode(), style.value_range(*by_sex.values())), "trends_country",
-             f"{names[country]} \u00b7 {ui.chart_title()}", ui.subtitle(year=period(*chosen.period)), "guide.trend", table=shown, legend="sexes")
+    ui.chart(partial(charts.trend, by_sex, chosen.estimate_type, limits=style.value_range(*by_sex.values())), f"trends_{country}",
+             f"{names[country]} \u00b7 {ui.chart_title()}", ui.subtitle(year=period(*chosen.period)), "guide.trend", table=shown, legend="sexes",
+             csv=partial(exports.estimates, both, ui.official_names(), chosen.indicator, chosen.estimate_type))
 
 
 def _group(table, countries, names):
@@ -85,8 +88,9 @@ def _group(table, countries, names):
         summary = t("trends.group.summary", n=len(countries), start_year=start, end_year=end, start=percent(medians[start]), end=percent(medians[end]),
                     risen=int(risen.sum()), apart=int((risen & ~pairs["overlap"]).sum()))
         with column:
-            ui.chart(charts.trend_group(rows, medians, names, chosen.estimate_type, layout.theme_mode(), limits, chosen.country), f"trends_{sex}",
-                     ui.chart_title(), ui.subtitle(sex, period(start, end)), "guide.group", summary, legend="median")
+            ui.chart(partial(charts.trend_group, rows, medians, names, chosen.estimate_type, limits=limits, highlight=chosen.country), f"trends_{sex}",
+                     ui.chart_title(), ui.subtitle(sex, period(start, end)), "guide.group", summary, legend="median",
+                     csv=partial(exports.estimates, rows, ui.official_names(), chosen.indicator, chosen.estimate_type))
 
 
 def _pairs(table, sex, countries):
@@ -108,3 +112,5 @@ def _changes(table, countries, names):
     leading = {t("table.country"): pairs["iso3"].map(names)} | ({t("table.sex"): ui.sex_names(pairs)} if len(sexes) > 1 else {})
     ui.comparison_table(pairs, leading, str(start), str(end), t("table.change"))
     layout.block("dia-source", t("trends.change.note"), t("chart.source_short"))
+    ui.downloads("change", t("trends.change", start=start, end=end), ui.subtitle(sexes[0] if len(sexes) == 1 else None, period(start, end)),
+                 partial(exports.comparison, pairs, ui.official_names(), chosen.indicator, chosen.estimate_type, start, end, sex=pairs["sex"]))

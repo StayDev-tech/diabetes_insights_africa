@@ -50,6 +50,13 @@ def read_all(folder, reference_file):
 
 
 @st.cache_data(show_spinner=False)
+def load_information():
+    """The country table and the manifest only: small, so quick to read many times on one page."""
+    data = load()
+    return data.reference, data.manifest
+
+
+@st.cache_data(show_spinner=False)
 def load():
     """The tables, read from disk only once and then kept in memory."""
     return read_all(settings.PROCESSED_DIR, settings.REFERENCE_FILE)

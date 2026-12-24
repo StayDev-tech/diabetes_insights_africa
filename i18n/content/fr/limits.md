@@ -1,0 +1,12 @@
+- **Des estimations modélisées.** Ce ne sont pas des mesures observées, et elles peuvent différer du résultat d'une enquête nationale.
+- **Des données inégales.** Certains pays avaient peu ou pas d'enquêtes. Leurs estimations sont plus incertaines.
+- **Le niveau national seulement.** On ne peut rien dire des régions, des villes ou des zones rurales d'un pays.
+- **La période s'arrête en 2022.** Les chiffres ne décrivent pas les années suivantes.
+- **Deux indicateurs seulement.** Il n'y a rien ici sur le diagnostic, le contrôle de la glycémie, les complications, les décès ou les coûts.
+- **Le traitement signifie la prise de médicaments.** Il ne mesure pas la qualité des soins.
+- **Les diabètes de type 1 et de type 2 sont comptés ensemble.**
+- **Deux tranches d'âge différentes.** La prévalence concerne les adultes de 18 ans et plus, le traitement les personnes diabétiques de 30 ans et plus. Les deux ne doivent pas être combinés dans un même calcul.
+- **Pas de chiffres de population.** DIA ne peut pas donner un nombre de personnes diabétiques ni une prévalence pour un groupe de pays.
+- **Les femmes et les hommes sont toujours séparés.** Aucune valeur combinée n'est publiée.
+- **Pas de causes.** DIA décrit des estimations. Il n'explique pas pourquoi elles sont élevées ou basses, ni pourquoi elles changent.
+- **Pas d'usage individuel.** DIA ne diagnostique pas le diabète et n'évalue pas le risque d'une personne.

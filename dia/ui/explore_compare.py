@@ -1,8 +1,10 @@
 """Explore Africa, view 3: two to five countries side by side."""
+from functools import partial
+
 import pandas as pd
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema
 from dia.charts import style
 from dia.i18n import t
 from dia.i18n.format import period
@@ -64,8 +66,9 @@ def _one_year(table, countries, names):
     shown = both[["value", "lower", "upper"]].copy()
     shown.insert(0, t("table.sex"), ui.sex_names(both))
     shown.insert(0, t("table.country"), both["iso3"].map(names))
-    ui.chart(charts.country_dots(by_sex, names, chosen.estimate_type, layout.theme_mode(), style.value_range(*by_sex.values())), "compare_year", ui.chart_title(),
-             f"{ui.subtitle()} \u00b7 {t(f'compare.order.{chosen.sex}')}", "guide.dots", summary, shown, legend="sexes")
+    ui.chart(partial(charts.country_dots, by_sex, names, chosen.estimate_type, limits=style.value_range(*by_sex.values())), "compare_year", ui.chart_title(),
+             f"{ui.subtitle()} \u00b7 {t(f'compare.order.{chosen.sex}')}", "guide.dots", summary, shown, legend="sexes",
+             csv=partial(exports.estimates, both, ui.official_names(), chosen.indicator, chosen.estimate_type))
 
 
 def _series_table(series, names):
@@ -84,16 +87,20 @@ def over_time(table, countries, names, slots, span, marked_year=None):
     how = st.segmented_control(t("compare.layout"), layouts, format_func=lambda code: t(f"compare.layout.{code}"), default="separate", required=True,
                                key="compare_layout", persist_state="session")
     series = {code: {sex: methods.over_time(table, chosen.indicator, sex, chosen.estimate_type, code, span) for sex in schema.SEXES} for code in countries}
-    mode = layout.theme_mode()
     if how == "overlaid":
-        ui.chart(charts.trend_overlay({code: series[code][chosen.sex] for code in countries}, names, slots, chosen.estimate_type, mode), "compare_overlay",
+        lines = {code: series[code][chosen.sex] for code in countries}
+        ui.chart(partial(charts.trend_overlay, lines, names, slots, chosen.estimate_type), "compare_overlay",
                  ui.chart_title(), ui.subtitle(chosen.sex, period(*span)), "guide.trend",
-                 table=_series_table([series[code][chosen.sex] for code in countries], names))
+                 table=_series_table(list(lines.values()), names),
+                 csv=partial(exports.estimates, pd.concat(lines.values()), ui.official_names(), chosen.indicator, chosen.estimate_type))
         return
     limits = style.value_range(*(rows for by_sex in series.values() for rows in by_sex.values()))
     for start in range(0, len(countries), 3):
         for column, code in zip(st.columns(3, gap="medium"), countries[start:start + 3], strict=False):
             with column:
-                ui.chart(charts.trend(series[code], chosen.estimate_type, mode, limits, marked_year, height=260), f"compare_{code}",
-                         names[code], f"{ui.chart_title()} \u00b7 {ui.subtitle(year=period(*span))}")
-    ui.explanations("guide.trend", _series_table([rows for code in countries for rows in series[code].values()], names))
+                ui.chart(partial(charts.trend, series[code], chosen.estimate_type, limits=limits, year=marked_year, height=260), f"compare_{code}",
+                         names[code], f"{ui.chart_title()} \u00b7 {ui.subtitle(year=period(*span))}", image_height=520)
+    every = [rows for code in countries for rows in series[code].values()]
+    ui.explanations("guide.trend", _series_table(every, names))
+    ui.downloads("compare_trends", ui.chart_title(), ui.subtitle(year=period(*span)),
+                 partial(exports.estimates, pd.concat(every), ui.official_names(), chosen.indicator, chosen.estimate_type))

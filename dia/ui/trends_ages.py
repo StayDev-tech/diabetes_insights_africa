@@ -1,8 +1,10 @@
 """Trends & Demographics, view 3: the 15 age groups of one country."""
+from functools import partial
+
 import pandas as pd
 import streamlit as st
 
-from dia import charts, methods, schema
+from dia import charts, exports, methods, schema
 from dia.charts import style
 from dia.i18n import t
 from dia.i18n.format import age_group, with_interval
@@ -24,12 +26,12 @@ def show(data, names):
     limits = style.value_range(*(rows for by_sex in profiles.values() for rows in by_sex.values()))
     for column, (year, by_sex) in zip(st.columns(len(profiles), gap="medium"), profiles.items(), strict=True):
         with column:
-            _profile(by_sex, names[chosen.country], year, limits)
+            _profile(by_sex, chosen.country, names[chosen.country], year, limits)
     layout.block("dia-source", t("ages.widths"))
     ui.profile_link()
 
 
-def _profile(by_sex, name, year, limits):
+def _profile(by_sex, country, name, year, limits):
     highest = {sex: rows.loc[rows["value"].idxmax()] for sex, rows in by_sex.items()}
     summary = " ".join(t("ages.highest", sex=t(f"common.sex.{sex}"), age=age_group(row["age_group"]), value=with_interval(row["value"], row["lower"], row["upper"]))
                        for sex, row in highest.items())
@@ -37,5 +39,6 @@ def _profile(by_sex, name, year, limits):
     shown = both[["value", "lower", "upper"]].copy()
     shown.insert(0, t("table.age"), both["age_group"].astype(str).map(age_group))
     shown.insert(0, t("table.sex"), ui.sex_names(both))
-    ui.chart(charts.age_profile(by_sex, name, layout.theme_mode(), limits), f"ages_{year}", f"{name} \u00b7 {ui.chart_title()}",
-             " \u00b7 ".join((t("common.sex.each"), str(year), t("ages.estimate"))), "guide.ages", summary, shown, legend="sexes")
+    ui.chart(partial(charts.age_profile, by_sex, name, limits=limits), f"ages_{country}_{year}", f"{name} \u00b7 {ui.chart_title()}",
+             " \u00b7 ".join((t("common.sex.each"), str(year), t("ages.estimate"))), "guide.ages", summary, shown, legend="sexes",
+             csv=partial(exports.estimates, both, ui.official_names(), st.session_state.indicator))
