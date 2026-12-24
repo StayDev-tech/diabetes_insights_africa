@@ -4,12 +4,20 @@
 [server]
 enableStaticServing = true   # lets the app serve its own fonts from static/
 showEmailPrompt = false
+# Streamlit normally watches the code to reload it after a change. On Windows this blocked the server for 2 to 5 seconds
+# each time a visitor left or reloaded a page. While working on the code, turn it on again for one session:
+# python -m streamlit run streamlit_app.py --server.fileWatcherType auto
+fileWatcherType = "none"
 
 [browser]
 gatherUsageStats = false     # no usage statistics are sent to Streamlit
 
+[runner]
+magicEnabled = false         # only what the code asks for is written on the page
+
 [client]
 toolbarMode = "viewer"
+disableDataExport = true     # tables have no download button of their own: that file would not contain the source
 showErrorDetails = "none"    # visitors never see Python errors; they stay in the terminal
 
 [theme]

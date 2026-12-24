@@ -13,15 +13,16 @@ from dia.ui import layout
 
 
 def show(data, names):
-    chosen = st.session_state
-    ui.filters("indicator", "estimate_type", "year")
+    chosen, phone = st.session_state, layout.on_phone()
+    ui.filters("indicator", "estimate_type", *(["sex"] if phone else []), "year")  # a phone shows one sex at a time
     layout.note(t("method.equal_weight"), t("method.no_interval"))
     regions = [key for key, _ in schema.SUBREGIONS.values()]
     highlight = st.selectbox(t("subregions.highlight"), regions, index=None, key="subregion", persist_state="session", placeholder=t("subregions.none"),
                              format_func=lambda key: t(f"subregion.{key}"))
     by_sex = {sex: methods.by_country(data.country, chosen.indicator, sex, chosen.year, chosen.estimate_type) for sex in schema.SEXES}
     limits = style.value_range(*by_sex.values())
-    for column, (sex, rows) in zip(st.columns(2, gap="medium"), by_sex.items(), strict=True):
+    shown = {chosen.sex: by_sex[chosen.sex]} if phone else by_sex
+    for column, (sex, rows) in zip(st.columns(1 if phone else 2, gap="medium"), shown.items(), strict=True):
         summaries = {key: methods.summarise(rows[rows["m49_subregion_key"] == key]) for key in regions}
         medians = {key: summary.median for key, summary in summaries.items()}
         key = f"strip_{sex}"

@@ -26,7 +26,10 @@ def language():
 
 @contextlib.contextmanager
 def using(lang):
-    """Fix the language while a file is built: this happens after a click, where the visitor's choices cannot be read."""
+    """Fix the language while a page or a file is built.
+
+    A file is built after a click, where the visitor's choices cannot be read. For a page, it is only faster.
+    """
     token = _fixed.set(lang)
     try:
         yield

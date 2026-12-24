@@ -11,7 +11,14 @@
   object-fit: cover; object-position: 50% 42%; background: #FFFFFF; border-radius: 10px;
 }
 
-/* Keyboard focus is always visible. */
+/* Fields and buttons have an outline that is easy to see (at least 3:1). */
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"],
+[data-testid="stButton"] button, [data-testid="stDownloadButton"] button, [data-testid="stLinkButton"] a,
+[data-testid="stButtonGroup"] button { border-color: var(--dia-control); }
+[data-testid="stButtonGroup"] button[aria-checked="true"], [data-testid="stButtonGroup"] button[aria-pressed="true"] { border-color: var(--dia-accent); }
+
+/* Keyboard focus is always visible. A field shows it on its frame. */
+[role="group"]:has(> input:focus-visible), [data-testid="stMultiSelect"] [role="group"]:has(input:focus-visible) { outline: 2px solid var(--dia-focus); outline-offset: 2px; border-radius: 8px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--dia-focus) !important; outline-offset: 2px; }
 
 .dia-hero {
@@ -91,6 +98,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--dia-focus) !imp
   .dia-hero img { width: 170px; height: 108px; }
   .dia-hero h1 { font-size: 28px; line-height: 36px; }
 }
+
+/* A long label goes to a second line instead of being cut. */
+[data-testid="stLinkButton"] a *, [data-testid="stDownloadButton"] button * { white-space: normal; overflow: visible; }
 
 /* Long texts: lines short enough to be read comfortably. */
 [class*="st-key-text_"] :is(p, li) { max-width: 75ch; }

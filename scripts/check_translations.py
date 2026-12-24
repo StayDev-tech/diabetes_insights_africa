@@ -14,10 +14,10 @@ sys.path.insert(0, str(ROOT))
 
 from dia import settings  # noqa: E402  (needs the line above when run as a script)
 
-# docs/i18n_guidelines.md, section 6.4: wording that DIA must never use.
+# docs/i18n_guidelines.md, section 6.4, and docs/methodology.md, 7.5: wording that DIA must never use.
 FORBIDDEN = {
-    "en": r"\bsignifican\w*|risk of an individual|african prevalence|\bcurrent(ly)?\b|\btoday\b",
-    "fr": r"\bsignificati\w*|risque individuel|prévalence africaine|\bactuel\w*|aujourd'hui",
+    "en": r"\bsignifican\w*|\bstatistically\b|\bclearly\b|\bproven\b|risk of an individual|african prevalence|\bcurrent(ly)?\b|\btoday\b",
+    "fr": r"\bsignificati\w*|\bstatistiquement\b|\bclairement\b|\bprouvé\w*|risque individuel|prévalence africaine|\bactuel\w*|aujourd'hui",
     "ar": r"دال إحصائي|خطر فردي|معدل الانتشار في أفريقيا",
 }
 
@@ -54,6 +54,9 @@ def check():
     found = unknown_keys(texts["en"])
     for lang in texts:
         found += problems_in(lang, texts[lang], texts["en"])
+        for file in [*(settings.TRANSLATIONS_DIR / "content" / lang).glob("*.md"), *([ROOT / "README.md"] if lang == "en" else [])]:
+            if match := re.search(FORBIDDEN[lang], file.read_text(encoding="utf-8"), re.IGNORECASE):
+                found.append(f"{lang}: forbidden wording '{match[0]}' in {file.name}")
     return sorted(found)
 
 

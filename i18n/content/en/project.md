@@ -9,6 +9,13 @@
 
 **Acknowledgements.** DIA thanks the NCD Risk Factor Collaboration for making its estimates available and for answering questions about them. NCD-RisC did not take part in DIA and is not responsible for its content.
 
-**The project.** DIA is an independent, non-commercial Data Science project. Its code is public.
+**The project.** Project designed and developed by StayDev. DIA is an independent, non-commercial Data Science project. Its code is public.
 
-**Privacy.** DIA does not collect personal data, has no accounts and uses no advertising or audience measurement. When the map is displayed, your browser downloads the country outlines from the server of the Plotly library (cdn.plot.ly).
+**Accessibility.** Charts have a short description and a table of their values, and the main controls can be used with the keyboard. Known limits, most of them due to the Streamlit library:
+
+- Clicking a country on the map needs a mouse or a finger. The list next to the map does the same with the keyboard.
+- Large tables may be read incompletely by some screen readers. The downloaded files contain the same values.
+- A few small labels of the tables and sliders stay in English.
+- The lightest colours of the map contrast little with the background. The exact values are in the list.
+
+**Privacy.** DIA does not collect personal data, has no accounts and uses no advertising or audience measurement. The Streamlit library uses one technical cookie for security, and your browser keeps your light or dark choice. When the map is displayed, your browser downloads the country outlines from the server of the Plotly library (cdn.plot.ly).

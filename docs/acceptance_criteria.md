@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 8 of 8 — Acceptance Criteria |
-| Version | 1.2 (v1.0 validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved; v1.1 = answers from NCD-RisC, v1.2 = light/dark preference in AC-SEC-01, 22 Dec 2026) |
+| Version | 1.3 (v1.0 validated 21 Dec 2026 — decisions AC-D1 to AC-D6 approved; v1.1 = answers from NCD-RisC, v1.2 = light/dark preference in AC-SEC-01, 22 Dec 2026; v1.3 = map colours in AC-A11Y-02, 24 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -308,7 +308,7 @@ These conventions are needed to decide pass/fail exactly. They are not defined p
 | ID | Covers | Criterion | Method | Pass threshold | Rel. | Pri. |
 |---|---|---|---|---|---|---|
 | AC-A11Y-01 | NFR-06, CA-1, CA-2, AC-1 | Text contrast | AUTO + MAN | Every token pair used for text ≥ 4.5:1 (≥ 3:1 for large text), computed automatically; spot check of 5 screens with a contrast checker | 1.0+ | M |
-| AC-A11Y-02 | CA-3 | Non-text contrast | AUTO | Chart marks, input borders and focus indicators ≥ 3:1 against adjacent colours | 1.0+ | M |
+| AC-A11Y-02 | CA-3 | Non-text contrast | AUTO | Chart marks, input borders and focus indicators ≥ 3:1 against adjacent colours. Classes of the map colour scale may be lower when the exact values are also given as text in the list and tooltips (approved 24 Dec 2026) | 1.0+ | M |
 | AC-A11Y-03 | CA-4, AC-5 | Not by colour alone | MAN | Every colour-coded meaning also has a label, shape or icon | 1.0+ | M |
 | AC-A11Y-04 | AC-2, U-10 | Text alternatives | MAN | Every chart has an accessible description (`alt`) and a data-table view or companion list | 1.0+ | S |
 | AC-A11Y-05 | AC-3 | Keyboard | MAN | Navigation, filters, selectors and download buttons usable with the keyboard only, with visible focus | 1.0+ | S |
@@ -577,4 +577,4 @@ PROJECT_REQUIREMENTS.md v1.0 (§7, §8, §12); DATA_DICTIONARY.md v1.1 (§1.3, �
 
 ---
 
-*End of ACCEPTANCE_CRITERIA.md v1.2 — v1.0 validated 21 Dec 2026; v1.1 answers from NCD-RisC and v1.2 light/dark preference, 22 Dec 2026.*
+*End of ACCEPTANCE_CRITERIA.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 answers from NCD-RisC and v1.2 light/dark preference, 22 Dec 2026; v1.3 map colours, 24 Dec 2026.*

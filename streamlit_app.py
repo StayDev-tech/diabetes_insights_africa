@@ -7,7 +7,8 @@ import logging
 import streamlit as st
 
 from dia.data.loader import DataNotReady, load
-from dia.i18n import t
+from dia.i18n import language, t
+from dia.i18n.lookup import using
 from dia.ui import layout, state
 
 # Address of each section (the same in every language) and its file.
@@ -40,7 +41,8 @@ if data is None:
 else:
     state.start_selections(set(data.reference["iso3"]))
     try:
-        page.run()
+        with using(language()):  # read the language once, not again for each of the thousands of texts of a chart
+            page.run()
     except Exception:  # last safety net: the visitor sees a translated message, the terminal the details
         logging.getLogger("dia").exception("Error in page %s", page.url_path)
         layout.note(t("msg.error.unexpected"))

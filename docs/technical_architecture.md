@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Document | 7 of 8 — Technical Architecture |
-| Version | 1.3 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026; v1.3 = names of the export modules, 24 Dec 2026) |
+| Version | 1.4 (v1.0 validated 21 Dec 2026 — decisions TA-1 to TA-11 approved; v1.1 = dark theme in §12.1, 22 Dec 2026; v1.2 = licence confirmed, 22 Dec 2026; v1.3 = names of the export modules, v1.4 = two server settings found in M6, 24 Dec 2026) |
 | Date | 2026-12-21 |
 | Owner | Stay (project owner) |
 | Status | **Validated by the project owner on 21 Dec 2026** |
@@ -539,6 +539,7 @@ Percentages with `_pct` columns (value × 100, up to 4 decimals), UTF-8 with BOM
 |---|---|
 | First load < 5 s | Small CSV files; tables loaded once per server process (DA-1) |
 | View update < 2 s | Only the visible sub-view runs (CV-3/CV-4); data queries on small in-memory tables; charts rebuilt only for the visible view |
+| Code watching | `server.fileWatcherType = "none"`: on Windows, Streamlit's code watcher blocked the server for 2 to 5 s each time a visitor left or reloaded a page. It is turned on by hand while developing (v1.4) |
 | Exports | Generated on click only (CV-16); Chrome kept open (CV-15); a spinner is shown during PDF generation |
 
 Targets are confirmed with the first prototype, as Doc 1 planned. If a view is slow, `st.fragment` (re-runs only part of a page [VERIFIED — controlling-reruns docs]) is the first tool to consider.
@@ -553,6 +554,7 @@ Targets are confirmed with the first prototype, as Doc 1 planned. If a view is s
 | ES-2 | Developer-facing problems are logged in the terminal (missing translation key, export failure, data check failure) | Python `logging` |
 | ES-3 | No usage statistics sent to Streamlit from DIA's server | `browser.gatherUsageStats = false` (NFR-12) |
 | ES-4 | Public toolbar shows only viewer options | `client.toolbarMode = "viewer"` |
+| ES-9 | Tables have no download button of their own, because its file would not contain the NCD-RisC attribution (AC-DATA-17, v1.4) | `client.disableDataExport = true` |
 | ES-5 | No personal data collected, no accounts, no cookies set by DIA | NFR-12 |
 | ES-6 | HTML is injected only from DIA's own files; any value inserted into DIA's HTML (e.g. a country name) is escaped | Security hygiene |
 | ES-7 | No secrets are needed; `secrets.toml` is git-ignored anyway | §5.4 |
@@ -729,4 +731,4 @@ This is an ambitious schedule for about six days. If time runs short, the plan p
 
 ---
 
-*End of TECHNICAL_ARCHITECTURE.md v1.3 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026; v1.3 names of the export modules, 24 Dec 2026.*
+*End of TECHNICAL_ARCHITECTURE.md v1.4 — v1.0 validated 21 Dec 2026; v1.1 dark theme and v1.2 licence confirmation, 22 Dec 2026; v1.3 names of the export modules and v1.4 two server settings, 24 Dec 2026.*

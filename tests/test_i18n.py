@@ -1,5 +1,6 @@
 """Translations and number formats (AC-I18N-04, 05, 06, 08, 09, 11)."""
 import ast
+import json
 import re
 
 import pytest
@@ -20,6 +21,16 @@ def test_translation_files_are_complete():
     ({"a": "{n} significatif"}, "forbidden wording")])
 def test_the_translation_check_detects_problems(texts, expected):
     assert any(expected in p for p in check_translations.problems_in("fr", texts, {"a": "The {n}"}))
+
+
+def test_glossary_terms_are_used_consistently():
+    """AC-I18N-08: when the English text uses a term of i18n/glossary.csv, the French text uses its French form."""
+    terms = {r"uncertainty interval": "intervalles? d'incertitude", r"\bmedian": "médiane", r"\bcrude\b": r"\bbrut", r"age-standardised": "standardisée?s? sur l'âge",
+             r"\bsub-region": "sous-région", r"percentage points": "points de pourcentage", r"\bwomen\b": "femmes", r"(?<!wo)\bmen\b": "hommes",
+             r"\bprevalence\b": "prévalence", r"\bage groups?\b": "groupes? d'âge", r"\bmodelled\b": "modélisée?s?|modèle"}
+    english, french = (json.loads((settings.TRANSLATIONS_DIR / f"{lang}.json").read_text(encoding="utf-8")) for lang in ("en", "fr"))
+    assert [(key, term) for key, text in english.items() for term, form in terms.items() if key != "overview.fact.change.value"  # only placeholders
+            if re.search(term, text, re.IGNORECASE) and not re.search(form, french[key], re.IGNORECASE)] == []
 
 
 def test_missing_translation_shows_english_and_is_logged(monkeypatch, caplog):

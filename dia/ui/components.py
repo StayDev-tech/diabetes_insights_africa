@@ -60,7 +60,13 @@ def profile_link():
 
 
 def cards(*items):
-    """Figure cards. Each item: label, precision, value, detail, and the sex when there is one."""
+    """Figure cards. Each item: label, precision, value, detail, and the sex when there is one. A phone shows two, then the others on request."""
+    if layout.on_phone() and len(items) > 2:
+        cards(*items[:2])
+        with st.expander(t("card.more")):
+            for start in range(2, len(items), 2):
+                cards(*items[start:start + 2])
+        return
     body = ""
     for label, precision, value, detail, sex in items:
         mark = f'<span class="dia-{sex}" aria-hidden="true">{MARKS[sex]}</span> ' if sex else ""

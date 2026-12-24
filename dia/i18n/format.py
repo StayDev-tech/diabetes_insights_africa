@@ -2,6 +2,7 @@
 
 Stored values are proportions from 0 to 1. They become percentages here and nowhere else.
 """
+import functools
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 
@@ -12,6 +13,7 @@ MINUS = "\u2212"  # true minus sign
 EN_DASH = "\u2013"
 
 
+@functools.lru_cache(maxsize=50_000)
 def _points(value, lang):
     """Proportion to percentage with 1 decimal, halves rounded away from zero.
 

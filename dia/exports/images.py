@@ -71,7 +71,7 @@ def chart_png(draw_chart, lang, title, context, legend=(), notes=(), height=None
     colours = tokens.colours_of("light")
     with using(lang):
         figure = draw_chart(mode="light")
-        figure.update_layout(paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", height=height or figure.layout.height)
+        figure.update_layout(paper_bgcolor=colours["surface"], plot_bgcolor=colours["surface"], height=height or figure.layout.height)
         source = [*notes, t("chart.source_line"), f"{settings.NCD_RISC_ATTRIBUTION} {t('about.terms')}"]
     chart = _draw_chart(figure)
     width = (WIDTH - 2 * MARGIN) * SCALE
@@ -80,7 +80,7 @@ def chart_png(draw_chart, lang, title, context, legend=(), notes=(), height=None
     small = _font(13)
     footer = [line for text in source for line in _lines(text, small, width)]
     top = MARGIN + sum(gap for *_, gap in texts) + (34 if legend else 0) + 14
-    image = Image.new("RGB", (WIDTH * SCALE, (top + 20 * len(footer) + 14 + MARGIN) * SCALE + chart.height), "#FFFFFF")
+    image = Image.new("RGB", (WIDTH * SCALE, (top + 20 * len(footer) + 14 + MARGIN) * SCALE + chart.height), colours["surface"])
     draw, x, y = ImageDraw.Draw(image), MARGIN * SCALE, MARGIN * SCALE
     for line, font, colour, gap in texts:
         draw.text((x, y), line, font=font, fill=colour)

@@ -11,7 +11,7 @@ SHOW = {"map": explore_map.show, "profile": explore_profile.show, "compare": exp
 data = load()
 view = st.session_state.view
 st.title(t("explore.title"), anchor=False)
-layout.context_bar(data.reference, both_sexes=view != "map", country=view in ("map", "profile"), indicator=view != "profile")
+layout.context_bar(data.reference, both_sexes=view != "map" and not (view == "subregions" and layout.on_phone()), country=view in ("map", "profile"), indicator=view != "profile")
 st.segmented_control(t("explore.view"), state.VIEWS, format_func=lambda code: t(f"explore.view.{code}"), required=True, key="view",
                      persist_state="session", label_visibility="collapsed")
 SHOW[view](data, country_names(data.reference))

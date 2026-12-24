@@ -39,7 +39,7 @@ def show(data, names):
     _neighbours(data.country, country, name, names, region)
     if settings.CSV_DOWNLOADS_ENABLED:
         rows = data.country[data.country["iso3"] == country]
-        ui.data_button(partial(exports.full_table, rows, ui.official_names()), f"country_{country}", t("download.country.contents", country=name), t("download.country"))
+        ui.data_button(partial(exports.full_table, rows, ui.official_names()), f"country_{country}", t("download.country.contents", country=name), t("download.country", country=name))
     with st.container(horizontal=True, key="profile_links"):
         st.button(t("profile.compare"), key="add_to_compare", icon=":material/compare_arrows:", on_click=state.compare_country, args=(country,))
         st.page_link("app_pages/trends_demographics.py", label=t("profile.trends"), icon=":material/show_chart:")

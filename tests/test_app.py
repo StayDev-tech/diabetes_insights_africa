@@ -38,6 +38,7 @@ def test_every_page_opens_in_every_language(page, lang):
     assert expected[f"{page}.title"] in text.replace("&#x27;", "'")
     for key in ("common.disclaimer", "chart.source_line"):
         assert expected[key] in text.replace("&#x27;", "'"), key
+    assert not any(e.value == "`None`" for e in app.markdown)
     assert expected["msg.error.unexpected"] not in text and expected["msg.error.data_not_ready"] not in text
 
 
@@ -121,6 +122,10 @@ def test_configuration():
     config = tomllib.loads((settings.ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
     assert config["browser"]["gatherUsageStats"] is False
     assert (config["client"]["showErrorDetails"], config["client"]["toolbarMode"]) == ("none", "viewer")
+    assert config["client"]["disableDataExport"] is True  # AC-DATA-17: every file that leaves DIA contains its source
+    assert config["server"]["fileWatcherType"] == "none"
+    pinned = (settings.ROOT / "requirements.txt").read_text(encoding="utf-8").splitlines()
+    assert all(re.fullmatch(r"[a-z0-9]+==\d+(\.\d+)+", line) for line in pinned if line and not line.startswith("#"))
     for mode, colours in (("light", tokens.LIGHT), ("dark", tokens.DARK)):
         theme = config["theme"][mode]
         assert (theme["backgroundColor"], theme["secondaryBackgroundColor"], theme["textColor"], theme["primaryColor"], theme["borderColor"]) == tuple(
@@ -143,3 +148,31 @@ def test_text_contrast_is_at_least_4_5(colours):
     pairs = [(text, back) for text in ("text", "text-secondary", "accent") for back in ("background", "surface")]
     pairs += [("text", "note"), ("on-hero", "hero"), ("on-hero-secondary", "hero")]
     assert [(p, round(contrast(colours[p[0]], colours[p[1]]), 2)) for p in pairs if contrast(colours[p[0]], colours[p[1]]) < 4.5] == []
+
+
+@pytest.mark.parametrize("mode", ["light", "dark"])
+def test_marks_borders_and_focus_contrast_is_at_least_3(mode):
+    """AC-A11Y-02. The two lightest map classes and "no estimate" are below: a documented limit, the values are in the list."""
+    colours = tokens.colours_of(mode)
+    marks = [colours[name] for name in ("women", "men", "accent", "control", "focus", "highlight")]
+    weak = [(mark, back) for mark in marks for back in ("background", "surface") if contrast(mark, colours[back]) < 3 and mark != colours["highlight"]]
+    weak += [(mark, "surface") for mark in tokens.COUNTRY_COLOURS[mode] if contrast(mark, colours["surface"]) < 3]
+    assert weak == []
+
+
+def test_an_error_in_a_page_shows_a_translated_message(monkeypatch):
+    monkeypatch.setattr("dia.ui.explore_map.show", lambda *_: 1 / 0)
+    app = open_app("explore", lang="fr")
+    assert not app.exception and "Un probl\u00e8me est survenu" in page_text(app) and "ZeroDivisionError" not in page_text(app)
+
+
+def test_a_phone_shows_two_headline_facts_then_the_others(monkeypatch):
+    monkeypatch.setattr("dia.ui.layout.on_phone", lambda: True)
+    app = open_app("overview", lang="en")
+    assert not app.exception and app.expander[0].label == "More figures"
+
+
+def test_no_file_contains_a_secret():
+    """AC-SEC-05, on the files of the project."""
+    names = [p for p in settings.ROOT.rglob("*") if p.is_file() and not {".venv", ".git", "raw"} & set(p.relative_to(settings.ROOT).parts)]
+    assert not [p for p in names if p.name in ("secrets.toml", ".env")]

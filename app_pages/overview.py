@@ -15,7 +15,7 @@ chips = [t("overview.chip.countries", n=count(schema.N_COUNTRIES)), period(schem
          t("overview.chip.sexes"), t("overview.chip.estimates")]
 st.html(
     f'<div class="dia-hero" lang="{language()}" dir="{direction()}"><div>'
-    f'<h1>{html.escape(t("overview.title"))}</h1><p>{html.escape(t("overview.intro"))}</p>'
+    f'<h1>{html.escape(t("overview.title"))}</h1><p>{html.escape(t("overview.intro"))} {html.escape(t("common.disclaimer"))}</p>'
     + "".join(f'<span class="dia-chip">{html.escape(chip)}</span>' for chip in chips)
     + f'</div><img src="{layout.logo_data_uri(660)}" alt="Diabetes Insights Africa"></div>'
 )
@@ -24,7 +24,7 @@ st.html(
 data, names = load(), country_names(load().reference)
 FIRST, LAST = schema.YEARS[0], schema.YEARS[-1]
 MEASURE = f'{t("estimate_type.age_standardised.name")}, {t("indicator.prevalence.ages")}'
-facts = [(t("overview.fact.coverage"), t("common.sex.each"), count(schema.N_COUNTRIES), period(FIRST, LAST), None)]
+facts = []
 apart = {}
 for sex in schema.SEXES:
     s = methods.summarise(methods.by_country(data.country, "prevalence", sex, LAST, "age_standardised"))
@@ -36,7 +36,8 @@ for sex in schema.SEXES:
 facts.append((t("overview.fact.change", start=FIRST, end=LAST), MEASURE,
               t("overview.fact.change.value", women=apart["women"]["apart"], men=apart["men"]["apart"]), t("overview.fact.change.unit", n=schema.N_COUNTRIES, women_risen=apart["women"]["risen"], men_risen=apart["men"]["risen"]), None))
 st.header(t("overview.facts.title"), anchor=False)
-ui.cards(*facts)
+coverage = (t("overview.fact.coverage"), t("common.sex.each"), count(schema.N_COUNTRIES), period(FIRST, LAST), None)
+ui.cards(*((*facts[:2], coverage, facts[2]) if layout.on_phone() else (coverage, *facts)))  # a phone shows the first two
 with st.expander(t("overview.facts.method")):
     st.write(t("overview.facts.method.median"))
     st.write(t("overview.facts.method.change", start=FIRST, end=LAST, n=schema.N_COUNTRIES, women=apart["women"]["risen"], men=apart["men"]["risen"],

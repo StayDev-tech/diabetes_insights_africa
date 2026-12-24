@@ -1,0 +1,2 @@
+# The data files keep exactly the same bytes on every computer, so that their fingerprints and comparisons stay valid.
+data/** -text
